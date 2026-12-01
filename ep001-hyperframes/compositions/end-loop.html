@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #02010a;
+      overflow: hidden;
+    }
+    #el-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(0,0,0,0.9) 100%);
+      z-index: 10;
+      pointer-events: none;
+    }
+    /* Faint dying embers glow — human outline barely visible */
+    #el-ember-glow {
+      position: absolute;
+      width: 500px;
+      height: 700px;
+      left: 290px;
+      top: 480px;
+      background: radial-gradient(ellipse at 50% 42%, rgba(255,30,0,0.08) 0%, transparent 65%);
+      border-radius: 50%;
+      z-index: 2;
+    }
+    /* Ghost figure — extremely faint thermal silhouette */
+    #el-figure {
+      position: absolute;
+      top: 530px;
+      left: 390px;
+      z-index: 3;
+    }
+    /* Main quote text */
+    #el-quote {
+      position: absolute;
+      bottom: 420px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      z-index: 12;
+    }
+    #el-quote-text {
+      color: rgba(255,255,255,0.78);
+      font-size: 54px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.45;
+    }
+    #el-quote-text strong {
+      color: white;
+      font-weight: 800;
+      font-style: normal;
+    }
+    /* Follow badge */
+    #el-follow {
+      position: absolute;
+      bottom: 220px;
+      left: 60px;
+      right: 60px;
+      text-align: center;
+      z-index: 12;
+    }
+    #el-follow-text {
+      color: rgba(0,229,255,0.75);
+      font-size: 36px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    /* Fade-to-black overlay — animated in GSAP */
+    #el-fade-out {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      z-index: 20;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="end-loop" data-width="1080" data-height="1920">
+    <div id="el-vignette"></div>
+    <div id="el-ember-glow"></div>
+
+    <!-- Barely-visible ghost figure (thermal, very faint) -->
+    <div id="el-figure" class="clip" data-start="0" data-duration="6" data-track-index="2">
+      <svg width="300" height="600" viewBox="0 0 160 320" fill="none">
+        <defs>
+          <linearGradient id="el-tg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="rgba(255,200,0,0.18)"/>
+            <stop offset="30%"  stop-color="rgba(255,80,0,0.14)"/>
+            <stop offset="60%"  stop-color="rgba(180,20,0,0.09)"/>
+            <stop offset="100%" stop-color="rgba(60,0,80,0.05)"/>
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="34" r="30" fill="url(#el-tg)"/>
+        <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="url(#el-tg)"/>
+        <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="url(#el-tg)"/>
+        <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="url(#el-tg)"/>
+        <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="url(#el-tg)"/>
+        <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="url(#el-tg)"/>
+      </svg>
+    </div>
+
+    <div id="el-quote" class="clip" data-start="0.6" data-duration="5.4" data-track-index="2">
+      <div id="el-quote-text">
+        "If you were hiding<br/>in the dark —<br/><strong>you were never<br/>truly hidden.</strong>"
+      </div>
+    </div>
+
+    <div id="el-follow" class="clip" data-start="3.5" data-duration="2.5" data-track-index="2">
+      <div id="el-follow-text">Follow for more science facts</div>
+    </div>
+
+    <!-- Fade to black overlay (starts transparent, fades to opaque at end) -->
+    <div id="el-fade-out"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    /* Start with fade-out overlay fully visible (black), then reveal */
+    tl.fromTo("#el-fade-out",
+      { opacity: 1 },
+      { opacity: 0, duration: 1.0, ease: "power2.inOut" },
+      0
+    );
+    tl.fromTo("#el-ember-glow",
+      { opacity: 0 },
+      { opacity: 1, duration: 1.5, ease: "power2.out" },
+      0.2
+    );
+    tl.fromTo("#el-figure",
+      { opacity: 0 },
+      { opacity: 1, duration: 1.2, ease: "power2.out" },
+      0.4
+    );
+    tl.fromTo("#el-quote-text",
+      { opacity: 0, y: 24, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out" },
+      0.6
+    );
+    tl.fromTo("#el-follow-text",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5, ease: "power2.out" },
+      3.5
+    );
+    /* Fade everything to black at end — starts at 4.5s, finishes by 6s */
+    tl.to("#el-fade-out",
+      { opacity: 1, duration: 1.5, ease: "power2.inOut" },
+      4.5
+    );
+
+    window.__timelines["end-loop"] = tl;
+  </script>
+</template>

@@ -2,41 +2,81 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
       :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
+        --bg: #04020e;
+        --accent: #00e5ff;
+        --warm: #ff6600;
+        --purple: #4a3080;
+        --green: #44ffaa;
       }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        width: 1920px;
-        height: 1080px;
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
         overflow: hidden;
-        background: var(--ground);
+        background: var(--bg);
       }
       #root {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        font-family: 'Inter', sans-serif;
       }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
+      .scene-host {
+        position: absolute;
+        inset: 0;
+      }
+      /* Letterbox bars — always visible */
+      #lb-top {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 90px;
+        background: #000;
+        z-index: 50;
+        pointer-events: none;
+      }
+      #lb-bottom {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 90px;
+        background: #000;
+        z-index: 50;
+        pointer-events: none;
+      }
+      /* Series badge — always visible */
+      #series-badge {
+        position: absolute;
+        top: 108px;
+        right: 60px;
+        background: rgba(0,0,0,0.7);
+        border: 1px solid rgba(0,229,255,0.35);
+        padding: 10px 22px;
+        z-index: 40;
+        pointer-events: none;
+      }
+      #series-badge span {
+        color: #00e5ff;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-family: 'Inter', sans-serif;
+      }
+      /* Watermark — fixed position */
+      #watermark {
+        position: absolute;
+        bottom: 110px;
+        right: 60px;
+        color: rgba(0,229,255,0.55);
+        font-size: 30px;
+        font-weight: 700;
+        font-family: 'Inter', sans-serif;
+        letter-spacing: 2px;
+        z-index: 40;
+        pointer-events: none;
       }
     </style>
   </head>
@@ -45,17 +85,103 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
-      data-width="1920"
-      data-height="1080"
+      data-duration="48"
+      data-width="1080"
+      data-height="1920"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <!-- Scene 1: Opening (0–5s) -->
+      <div
+        id="opening"
+        class="scene-host clip"
+        data-composition-id="opening"
+        data-composition-src="compositions/opening.html"
+        data-start="0"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 2: Infrared (5–14s) -->
+      <div
+        id="infrared"
+        class="scene-host clip"
+        data-composition-id="infrared"
+        data-composition-src="compositions/infrared.html"
+        data-start="5"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 3: Thermal Split (14–21s) -->
+      <div
+        id="thermal-split"
+        class="scene-host clip"
+        data-composition-id="thermal-split"
+        data-composition-src="compositions/thermal-split.html"
+        data-start="14"
+        data-duration="7"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 4: Snake (21–30s) -->
+      <div
+        id="snake"
+        class="scene-host clip"
+        data-composition-id="snake"
+        data-composition-src="compositions/snake.html"
+        data-start="21"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 5: Plot Twist (30–42s) -->
+      <div
+        id="plot-twist"
+        class="scene-host clip"
+        data-composition-id="plot-twist"
+        data-composition-src="compositions/plot-twist.html"
+        data-start="30"
+        data-duration="12"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 6: End Loop (42–48s) -->
+      <div
+        id="end-loop"
+        class="scene-host clip"
+        data-composition-id="end-loop"
+        data-composition-src="compositions/end-loop.html"
+        data-start="42"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Always-on overlays -->
+      <div id="lb-top"></div>
+      <div id="lb-bottom"></div>
+      <div id="series-badge" data-layout-allow-safe-zone><span>Infrared Science</span></div>
+      <div id="watermark" data-layout-allow-safe-zone>@SciVox</div>
     </div>
     <script>
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
-      window.__timelines["main"] = tl;
-      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
     </script>
   </body>
 </html>
