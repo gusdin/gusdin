@@ -6,6 +6,11 @@
       background: #07040f;
       overflow: hidden;
     }
+    #ir-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
     #ir-title {
       position: absolute;
       top: 160px;
@@ -116,51 +121,77 @@
   </style>
 
   <div id="root" data-composition-id="infrared" data-width="1080" data-height="1920">
+    <div id="ir-cam">
 
-    <div id="ir-title" class="clip" data-start="0" data-duration="9" data-track-index="2">
-      <span>What is <em>infrared</em>?</span>
-    </div>
-
-    <div id="ir-spectrum-wrap" class="clip" data-start="0.3" data-duration="8.7" data-track-index="2">
-      <div id="ir-spectrum-bar"></div>
-      <div id="ir-spectrum-labels">
-        <span class="ir-sl">UV</span>
-        <span class="ir-sl">Visible</span>
-        <span class="ir-sl">Infrared</span>
+      <div id="ir-title" class="clip" data-start="0" data-duration="9" data-track-index="2">
+        <span>What is <em>infrared</em>?</span>
       </div>
-    </div>
 
-    <div id="ir-bracket-wrap" class="clip" data-start="1.5" data-duration="7.5" data-track-index="3">
-      <div id="ir-bracket-i">
-        <div id="ir-bracket"></div>
-        <div id="ir-bracket-label">YOU ARE HERE</div>
+      <div id="ir-spectrum-wrap" class="clip" data-start="0.3" data-duration="8.7" data-track-index="2">
+        <div id="ir-spectrum-bar"></div>
+        <div id="ir-spectrum-labels">
+          <span class="ir-sl">UV</span>
+          <span class="ir-sl">Visible</span>
+          <span class="ir-sl">Infrared</span>
+        </div>
       </div>
-    </div>
 
-    <div id="ir-aura" class="clip" data-start="1.0" data-duration="8" data-track-index="2">
-      <div id="ir-aura-i"></div>
-    </div>
+      <div id="ir-bracket-wrap" class="clip" data-start="1.5" data-duration="7.5" data-track-index="3">
+        <div id="ir-bracket-i">
+          <div id="ir-bracket"></div>
+          <div id="ir-bracket-label">YOU ARE HERE</div>
+        </div>
+      </div>
 
-    <div id="ir-figure-wrap" class="clip" data-start="1.0" data-duration="8" data-track-index="3">
-      <svg id="ir-figure-svg" width="200" height="400" viewBox="0 0 160 320" fill="#ff6b2b" fill-opacity="0.75">
-        <circle cx="80" cy="34" r="30"/>
-        <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z"/>
-        <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z"/>
-        <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z"/>
-        <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z"/>
-        <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z"/>
-      </svg>
-    </div>
+      <div id="ir-aura" class="clip" data-start="1.0" data-duration="8" data-track-index="2">
+        <div id="ir-aura-i"></div>
+      </div>
 
-    <div id="ir-body" class="clip" data-start="3.5" data-duration="5.5" data-track-index="4">
-      <p id="ir-body-p">Light your eyes <span>can't see</span> —<br>but your body <span>broadcasts it</span>.</p>
-    </div>
+      <div id="ir-figure-wrap" class="clip" data-start="1.0" data-duration="8" data-track-index="3">
+        <svg id="ir-figure-svg" width="200" height="400" viewBox="0 0 160 320" fill-opacity="0.75">
+          <g id="ir-head-g">
+            <circle cx="80" cy="34" r="30" fill="#ff6b2b"/>
+          </g>
+          <g id="ir-body-g">
+            <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="#ff6b2b"/>
+          </g>
+          <g id="ir-arm-l-g">
+            <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="#ff6b2b"/>
+          </g>
+          <g id="ir-arm-r-g">
+            <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="#ff6b2b"/>
+          </g>
+          <g id="ir-leg-l-g">
+            <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="#ff6b2b"/>
+          </g>
+          <g id="ir-leg-r-g">
+            <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="#ff6b2b"/>
+          </g>
+        </svg>
+      </div>
 
+      <div id="ir-body" class="clip" data-start="3.5" data-duration="5.5" data-track-index="4">
+        <p id="ir-body-p">Light your eyes <span>can't see</span> —<br>but your body <span>broadcasts it</span>.</p>
+      </div>
+
+    </div>
   </div>
 
   <script>
   (function() {
+    gsap.set("#ir-arm-l-g", { svgOrigin: "47 96" });
+    gsap.set("#ir-arm-r-g", { svgOrigin: "113 96" });
+    gsap.set("#ir-body-g",  { svgOrigin: "80 145" });
+    gsap.set("#ir-head-g",  { svgOrigin: "80 34" });
+
     var tl = gsap.timeline({ paused: true });
+
+    /* ── camera horizontal pan ── */
+    tl.fromTo("#ir-cam",
+      { x: 22 },
+      { x: -22, duration: 9, ease: "power1.inOut" },
+      0
+    );
 
     tl.fromTo("#ir-title > span",
       { autoAlpha: 0, y: -60, scale: 0.85 },
@@ -192,6 +223,30 @@
       { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" },
       3.5
     );
+
+    /* ── right arm raises toward spectrum ── */
+    tl.fromTo("#ir-arm-r-g", { rotation: 0 }, { rotation: -50, duration: 1.0, ease: "back.out(1.5)" }, 1.6);
+    tl.fromTo("#ir-arm-r-g", { rotation: -50, immediateRender: false }, { rotation: -44, duration: 2.0, ease: "sine.inOut" }, 2.6);
+    tl.fromTo("#ir-arm-r-g", { rotation: -44, immediateRender: false }, { rotation: -48, duration: 2.0, ease: "sine.inOut" }, 4.6);
+    tl.fromTo("#ir-arm-r-g", { rotation: -48, immediateRender: false }, { rotation: -42, duration: 2.0, ease: "sine.inOut" }, 6.6);
+
+    /* ── head tilt toward spectrum ── */
+    tl.fromTo("#ir-head-g", { rotation: 0 }, { rotation: -10, duration: 0.8, ease: "power2.out" }, 1.7);
+    tl.fromTo("#ir-head-g", { rotation: -10, immediateRender: false }, { rotation: -8, duration: 2.5, ease: "sine.inOut" }, 2.5);
+    tl.fromTo("#ir-head-g", { rotation: -8, immediateRender: false }, { rotation: -11, duration: 2.5, ease: "sine.inOut" }, 5.0);
+
+    /* ── left arm idle sway ── */
+    tl.fromTo("#ir-arm-l-g", { rotation: 0 }, { rotation: -6, duration: 1.4, ease: "sine.inOut" }, 2.0);
+    tl.fromTo("#ir-arm-l-g", { rotation: -6, immediateRender: false }, { rotation: 5, duration: 1.4, ease: "sine.inOut" }, 3.4);
+    tl.fromTo("#ir-arm-l-g", { rotation: 5, immediateRender: false }, { rotation: -4, duration: 1.4, ease: "sine.inOut" }, 4.8);
+    tl.fromTo("#ir-arm-l-g", { rotation: -4, immediateRender: false }, { rotation: 4, duration: 1.4, ease: "sine.inOut" }, 6.2);
+
+    /* ── breathing ── */
+    tl.fromTo("#ir-body-g", { scaleY: 1 }, { scaleY: 1.025, duration: 1.2, ease: "sine.inOut" }, 2.0);
+    tl.fromTo("#ir-body-g", { scaleY: 1.025, immediateRender: false }, { scaleY: 1, duration: 1.2, ease: "sine.inOut" }, 3.2);
+    tl.fromTo("#ir-body-g", { scaleY: 1, immediateRender: false }, { scaleY: 1.025, duration: 1.2, ease: "sine.inOut" }, 4.4);
+    tl.fromTo("#ir-body-g", { scaleY: 1.025, immediateRender: false }, { scaleY: 1, duration: 1.2, ease: "sine.inOut" }, 5.6);
+    tl.fromTo("#ir-body-g", { scaleY: 1, immediateRender: false }, { scaleY: 1.025, duration: 1.2, ease: "sine.inOut" }, 6.8);
 
     window.__timelines["infrared"] = tl;
   })();

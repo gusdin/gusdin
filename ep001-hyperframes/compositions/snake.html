@@ -6,6 +6,11 @@
       background: #060e06;
       overflow: hidden;
     }
+    #sn-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
     #sn-bg-glow {
       position: absolute;
       width: 700px;
@@ -98,58 +103,73 @@
   </style>
 
   <div id="root" data-composition-id="snake" data-width="1080" data-height="1920">
+    <div id="sn-cam">
 
-    <div id="sn-bg-glow" class="clip" data-start="0.5" data-duration="8.5" data-track-index="1">
-      <div id="sn-bg-glow-i"></div>
-    </div>
-
-    <div id="sn-title" class="clip" data-start="0" data-duration="9" data-track-index="2">
-      <span class="sn-title-line" id="sn-line1">Snakes <em>see</em></span>
-      <span class="sn-title-line" id="sn-line2"><em>your heat.</em></span>
-    </div>
-
-    <div id="sn-figure" class="clip" data-start="0.5" data-duration="8.5" data-track-index="3">
-      <svg id="sn-figure-svg" width="220" height="320" viewBox="0 0 220 320">
-        <ellipse cx="60" cy="260" rx="55" ry="22" fill="#2a4a1a"/>
-        <path d="M20,250 C20,200 10,150 25,100 C35,65 55,45 80,42 C110,38 130,55 140,80 C155,110 150,150 148,190 C146,230 155,250 160,260" stroke="#3a6a2a" stroke-width="38" fill="none" stroke-linecap="round"/>
-        <ellipse cx="152" cy="98" rx="28" ry="22" fill="#4a7a3a" transform="rotate(-20, 152, 98)"/>
-        <circle cx="143" cy="90" r="6" fill="#111"/>
-        <circle cx="162" cy="90" r="6" fill="#111"/>
-        <ellipse cx="147" cy="92" rx="4" ry="4" fill="#ff6600" fill-opacity="0.7"/>
-        <ellipse cx="162" cy="92" rx="4" ry="4" fill="#ff6600" fill-opacity="0.7"/>
-        <path d="M168,105 L178,100 M168,106 L178,113" stroke="#3a6a2a" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
-
-    <div id="sn-cone" class="clip" data-start="1.0" data-duration="8" data-track-index="4">
-      <svg id="sn-cone-svg" width="380" height="280" viewBox="0 0 380 280">
-        <defs>
-          <radialGradient id="cone-grad" cx="0%" cy="50%" r="100%">
-            <stop offset="0%" stop-color="#ff6600" stop-opacity="0.6"/>
-            <stop offset="60%" stop-color="#ff9900" stop-opacity="0.2"/>
-            <stop offset="100%" stop-color="#ff9900" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <path d="M10,140 L370,20 L370,260 Z" fill="url(#cone-grad)"/>
-        <path d="M10,140 L370,20 L370,260 Z" fill="none" stroke="#ff6600" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="12,8"/>
-      </svg>
-    </div>
-
-    <div id="sn-body" class="clip" data-start="2.5" data-duration="6.5" data-track-index="4">
-      <p id="sn-body-p">Pit vipers evolved special organs<br>to detect <strong>infrared radiation.</strong><br>They hunt in total darkness.</p>
-    </div>
-
-    <div id="sn-fact" class="clip" data-start="4.5" data-duration="4.5" data-track-index="5">
-      <div id="sn-fact-i">
-        <p>They sense heat as small as<br><strong>0.003°C difference</strong></p>
+      <div id="sn-bg-glow" class="clip" data-start="0.5" data-duration="8.5" data-track-index="1">
+        <div id="sn-bg-glow-i"></div>
       </div>
-    </div>
 
+      <div id="sn-title" class="clip" data-start="0" data-duration="9" data-track-index="2">
+        <span class="sn-title-line" id="sn-line1">Snakes <em>see</em></span>
+        <span class="sn-title-line" id="sn-line2"><em>your heat.</em></span>
+      </div>
+
+      <div id="sn-figure" class="clip" data-start="0.5" data-duration="8.5" data-track-index="3">
+        <svg id="sn-figure-svg" width="220" height="320" viewBox="0 0 220 320">
+          <ellipse cx="60" cy="260" rx="55" ry="22" fill="#2a4a1a"/>
+          <path d="M20,250 C20,200 10,150 25,100 C35,65 55,45 80,42 C110,38 130,55 140,80 C155,110 150,150 148,190 C146,230 155,250 160,260" stroke="#3a6a2a" stroke-width="38" fill="none" stroke-linecap="round"/>
+          <g id="sn-head-g">
+            <ellipse cx="152" cy="98" rx="28" ry="22" fill="#4a7a3a" transform="rotate(-20, 152, 98)"/>
+            <circle cx="143" cy="90" r="6" fill="#111"/>
+            <circle cx="162" cy="90" r="6" fill="#111"/>
+            <ellipse cx="147" cy="92" rx="4" ry="4" fill="#ff6600" fill-opacity="0.7"/>
+            <ellipse cx="162" cy="92" rx="4" ry="4" fill="#ff6600" fill-opacity="0.7"/>
+            <g id="sn-tongue-g">
+              <path d="M168,105 L178,100 M168,106 L178,113" stroke="#3a6a2a" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div id="sn-cone" class="clip" data-start="1.0" data-duration="8" data-track-index="4">
+        <svg id="sn-cone-svg" width="380" height="280" viewBox="0 0 380 280">
+          <defs>
+            <radialGradient id="cone-grad" cx="0%" cy="50%" r="100%">
+              <stop offset="0%" stop-color="#ff6600" stop-opacity="0.6"/>
+              <stop offset="60%" stop-color="#ff9900" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#ff9900" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M10,140 L370,20 L370,260 Z" fill="url(#cone-grad)"/>
+          <path d="M10,140 L370,20 L370,260 Z" fill="none" stroke="#ff6600" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="12,8"/>
+        </svg>
+      </div>
+
+      <div id="sn-body" class="clip" data-start="2.5" data-duration="6.5" data-track-index="4">
+        <p id="sn-body-p">Pit vipers evolved special organs<br>to detect <strong>infrared radiation.</strong><br>They hunt in total darkness.</p>
+      </div>
+
+      <div id="sn-fact" class="clip" data-start="4.5" data-duration="4.5" data-track-index="5">
+        <div id="sn-fact-i">
+          <p>They sense heat as small as<br><strong>0.003°C difference</strong></p>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <script>
   (function() {
+    gsap.set("#sn-head-g", { svgOrigin: "152 98" });
+
     var tl = gsap.timeline({ paused: true });
+
+    /* ── camera: stalking push + slight tilt ── */
+    tl.fromTo("#sn-cam",
+      { scale: 1.0, rotation: 0 },
+      { scale: 1.07, rotation: 1.5, duration: 9, ease: "power1.in" },
+      0
+    );
 
     tl.fromTo("#sn-line1",
       { autoAlpha: 0, y: -50, scale: 0.9 },
@@ -186,6 +206,30 @@
       { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(2)" },
       4.5
     );
+
+    /* ── snake head scanning (sensing heat) ── */
+    tl.fromTo("#sn-head-g", { rotation: 0 }, { rotation: -8, duration: 0.8, ease: "sine.inOut" }, 0.6);
+    tl.fromTo("#sn-head-g", { rotation: -8, immediateRender: false }, { rotation: 10, duration: 1.5, ease: "sine.inOut" }, 1.4);
+    tl.fromTo("#sn-head-g", { rotation: 10, immediateRender: false }, { rotation: -7, duration: 1.5, ease: "sine.inOut" }, 2.9);
+    tl.fromTo("#sn-head-g", { rotation: -7, immediateRender: false }, { rotation: 9, duration: 1.5, ease: "sine.inOut" }, 4.4);
+    tl.fromTo("#sn-head-g", { rotation: 9, immediateRender: false }, { rotation: -5, duration: 1.5, ease: "sine.inOut" }, 5.9);
+    tl.fromTo("#sn-head-g", { rotation: -5, immediateRender: false }, { rotation: 4, duration: 1.5, ease: "sine.inOut" }, 7.4);
+
+    /* ── tongue flick bursts ── */
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 1.0);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 1.2);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 1.4);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 1.6);
+
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 3.6);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 3.8);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 4.0);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 4.2);
+
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 6.5);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 6.7);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 6.9);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 7.1);
 
     window.__timelines["snake"] = tl;
   })();

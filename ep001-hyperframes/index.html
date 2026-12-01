@@ -46,38 +46,6 @@
         z-index: 50;
         pointer-events: none;
       }
-      /* Series badge — always visible */
-      #series-badge {
-        position: absolute;
-        top: 108px;
-        right: 60px;
-        background: rgba(0,0,0,0.7);
-        border: 1px solid rgba(0,229,255,0.35);
-        padding: 10px 22px;
-        z-index: 40;
-        pointer-events: none;
-      }
-      #series-badge span {
-        color: #00e5ff;
-        font-size: 26px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        font-family: 'Inter', sans-serif;
-      }
-      /* Watermark — fixed position */
-      #watermark {
-        position: absolute;
-        bottom: 110px;
-        right: 60px;
-        color: rgba(0,229,255,0.55);
-        font-size: 30px;
-        font-weight: 700;
-        font-family: 'Inter', sans-serif;
-        letter-spacing: 2px;
-        z-index: 40;
-        pointer-events: none;
-      }
     </style>
   </head>
   <body>
@@ -176,8 +144,6 @@
       <!-- Always-on overlays -->
       <div id="lb-top"></div>
       <div id="lb-bottom"></div>
-      <div id="series-badge" data-layout-allow-safe-zone><span>Infrared Science</span></div>
-      <div id="watermark" data-layout-allow-safe-zone>@SciVox</div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
