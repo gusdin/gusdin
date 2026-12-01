@@ -3,95 +3,106 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #02010a;
+      background: #000000;
       overflow: hidden;
     }
-    #el-vignette {
+    #el-fade-in {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(0,0,0,0.9) 100%);
-      z-index: 10;
-      pointer-events: none;
+      z-index: 50;
     }
-    /* Faint dying embers glow — human outline barely visible */
-    #el-ember-glow {
+    #el-fade-in-i {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+    }
+    #el-glow {
       position: absolute;
       width: 500px;
-      height: 700px;
+      height: 500px;
       left: 290px;
-      top: 480px;
-      background: radial-gradient(ellipse at 50% 42%, rgba(255,30,0,0.08) 0%, transparent 65%);
-      border-radius: 50%;
-      z-index: 2;
-    }
-    /* Ghost figure — extremely faint thermal silhouette */
-    #el-figure {
-      position: absolute;
-      top: 530px;
-      left: 390px;
+      top: 540px;
       z-index: 3;
     }
-    /* Main quote text */
+    #el-glow-i {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(80,40,140,0.28) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    #el-figure {
+      position: absolute;
+      left: 390px;
+      top: 580px;
+      z-index: 5;
+    }
     #el-quote {
+      position: absolute;
+      top: 300px;
+      left: 90px;
+      right: 90px;
+      text-align: center;
+      z-index: 15;
+    }
+    #el-quote p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.4;
+      margin: 0;
+    }
+    #el-quote p span { color: #c084fc; }
+    #el-follow {
       position: absolute;
       bottom: 420px;
       left: 60px;
       right: 60px;
       text-align: center;
-      z-index: 12;
+      z-index: 15;
     }
-    #el-quote-text {
-      color: rgba(255,255,255,0.78);
-      font-size: 54px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 400;
-      font-style: italic;
-      line-height: 1.45;
+    #el-follow p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      margin: 0 0 12px 0;
     }
-    #el-quote-text strong {
+    #el-follow strong {
+      font-family: 'Poppins', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
       color: white;
-      font-weight: 800;
-      font-style: normal;
+      display: block;
     }
-    /* Follow badge */
-    #el-follow {
-      position: absolute;
-      bottom: 220px;
-      left: 60px;
-      right: 60px;
-      text-align: center;
-      z-index: 12;
-    }
-    #el-follow-text {
-      color: rgba(0,229,255,0.75);
-      font-size: 36px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-    /* Fade-to-black overlay — animated in GSAP */
     #el-fade-out {
       position: absolute;
       inset: 0;
-      background: #000;
-      z-index: 20;
+      z-index: 60;
       pointer-events: none;
+    }
+    #el-fade-out-i {
+      position: absolute;
+      inset: 0;
+      background: #000000;
     }
   </style>
 
   <div id="root" data-composition-id="end-loop" data-width="1080" data-height="1920">
-    <div id="el-vignette"></div>
-    <div id="el-ember-glow"></div>
 
-    <!-- Barely-visible ghost figure (thermal, very faint) -->
-    <div id="el-figure" class="clip" data-start="0" data-duration="6" data-track-index="2">
-      <svg width="300" height="600" viewBox="0 0 160 320" fill="none">
+    <div id="el-glow" class="clip" data-start="0.5" data-duration="5.5" data-track-index="2">
+      <div id="el-glow-i"></div>
+    </div>
+
+    <div id="el-figure" class="clip" data-start="0.4" data-duration="5.6" data-track-index="3">
+      <svg id="el-figure-svg" width="300" height="600" viewBox="0 0 160 320" fill-opacity="0.45">
         <defs>
           <linearGradient id="el-tg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%"   stop-color="rgba(255,200,0,0.18)"/>
-            <stop offset="30%"  stop-color="rgba(255,80,0,0.14)"/>
-            <stop offset="60%"  stop-color="rgba(180,20,0,0.09)"/>
-            <stop offset="100%" stop-color="rgba(60,0,80,0.05)"/>
+            <stop offset="0%" stop-color="#ffffcc"/>
+            <stop offset="40%" stop-color="#ff8800"/>
+            <stop offset="80%" stop-color="#6600cc"/>
+            <stop offset="100%" stop-color="#220044"/>
           </linearGradient>
         </defs>
         <circle cx="80" cy="34" r="30" fill="url(#el-tg)"/>
@@ -103,55 +114,65 @@
       </svg>
     </div>
 
-    <div id="el-quote" class="clip" data-start="0.6" data-duration="5.4" data-track-index="2">
-      <div id="el-quote-text">
-        "If you were hiding<br/>in the dark —<br/><strong>you were never<br/>truly hidden.</strong>"
-      </div>
+    <div id="el-quote" class="clip" data-start="0.6" data-duration="5.4" data-track-index="4">
+      <p id="el-quote-p">"You are <span>never</span> truly invisible.<br>You are always<br><span>radiating.</span>"</p>
     </div>
 
-    <div id="el-follow" class="clip" data-start="3.5" data-duration="2.5" data-track-index="2">
-      <div id="el-follow-text">Follow for more science facts</div>
+    <div id="el-follow" class="clip" data-start="3.0" data-duration="3.0" data-track-index="5">
+      <p id="el-follow-p">Follow for more science like this</p>
+      <strong id="el-follow-strong">Science EP-001</strong>
     </div>
 
-    <!-- Fade to black overlay (starts transparent, fades to opaque at end) -->
-    <div id="el-fade-out"></div>
+    <div id="el-fade-in" class="clip" data-start="0" data-duration="6" data-track-index="10">
+      <div id="el-fade-in-i"></div>
+    </div>
+    <div id="el-fade-out" class="clip" data-start="0" data-duration="6" data-track-index="10">
+      <div id="el-fade-out-i"></div>
+    </div>
+
   </div>
 
   <script>
-    const tl = gsap.timeline({ paused: true });
+  (function() {
+    var tl = gsap.timeline({ paused: true });
 
-    /* Start with fade-out overlay fully visible (black), then reveal */
-    tl.fromTo("#el-fade-out",
-      { opacity: 1 },
-      { opacity: 0, duration: 1.0, ease: "power2.inOut" },
+    tl.fromTo("#el-fade-in-i",
+      { autoAlpha: 1 },
+      { autoAlpha: 0, duration: 0.6, ease: "power2.out" },
       0
     );
-    tl.fromTo("#el-ember-glow",
-      { opacity: 0 },
-      { opacity: 1, duration: 1.5, ease: "power2.out" },
-      0.2
+    tl.fromTo("#el-glow-i",
+      { autoAlpha: 0, scale: 0.4 },
+      { autoAlpha: 1, scale: 1, duration: 1.0, ease: "power2.out" },
+      0.5
     );
-    tl.fromTo("#el-figure",
-      { opacity: 0 },
-      { opacity: 1, duration: 1.2, ease: "power2.out" },
+    tl.fromTo("#el-figure-svg",
+      { autoAlpha: 0, scale: 0.7, y: 40 },
+      { autoAlpha: 1, scale: 1, y: 0, duration: 0.9, ease: "power2.out" },
       0.4
     );
-    tl.fromTo("#el-quote-text",
-      { opacity: 0, y: 24, filter: "blur(6px)" },
-      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out" },
+    tl.fromTo("#el-quote-p",
+      { autoAlpha: 0, y: 40 },
+      { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" },
       0.6
     );
-    tl.fromTo("#el-follow-text",
-      { opacity: 0 },
-      { opacity: 1, duration: 0.5, ease: "power2.out" },
-      3.5
+    tl.fromTo("#el-follow-p",
+      { autoAlpha: 0, y: 30 },
+      { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" },
+      3.0
     );
-    /* Fade everything to black at end — starts at 4.5s, finishes by 6s */
-    tl.to("#el-fade-out",
-      { opacity: 1, duration: 1.5, ease: "power2.inOut" },
-      4.5
+    tl.fromTo("#el-follow-strong",
+      { autoAlpha: 0, y: 20 },
+      { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
+      3.3
+    );
+    tl.fromTo("#el-fade-out-i",
+      { autoAlpha: 0 },
+      { autoAlpha: 1, duration: 0.8, ease: "power2.in" },
+      5.2
     );
 
     window.__timelines["end-loop"] = tl;
+  })();
   </script>
 </template>
