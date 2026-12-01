@@ -68,12 +68,12 @@ const HeatSignatureBody = ({ pulse }: { pulse: number }) => {
           </radialGradient>
         </defs>
         <ellipse cx="130" cy="58" rx="52" ry="54" fill="url(#headHeat2)" />
-        <rect x="110" y="106" width="40" height="28" fill="rgba(220,100,0,0.8)" />
-        <rect x="72" y="130" width="116" height="166" rx="14" fill="url(#bodyHeat2)" />
-        <rect x="22" y="136" width="52" height="128" rx="12" fill="url(#limbHeat2)" />
-        <rect x="186" y="136" width="52" height="128" rx="12" fill="url(#limbHeat2)" />
-        <rect x="72" y="294" width="50" height="168" rx="12" fill="url(#limbHeat2)" />
-        <rect x="138" y="294" width="50" height="168" rx="12" fill="url(#limbHeat2)" />
+        <rect x="118" y="108" width="24" height="30" rx="10" fill="rgba(220,100,0,0.8)" />
+        <path d="M 46,138 C 42,160 42,250 60,296 L 76,308 L 184,308 L 200,296 C 218,250 218,160 214,138 C 194,132 164,128 130,128 C 96,128 66,132 46,138 Z" fill="url(#bodyHeat2)" />
+        <ellipse cx="28" cy="230" rx="22" ry="85" fill="url(#limbHeat2)" transform="rotate(10, 28, 230)" />
+        <ellipse cx="232" cy="230" rx="22" ry="85" fill="url(#limbHeat2)" transform="rotate(-10, 232, 230)" />
+        <ellipse cx="98" cy="405" rx="27" ry="90" fill="url(#limbHeat2)" transform="rotate(-5, 98, 405)" />
+        <ellipse cx="162" cy="405" rx="27" ry="90" fill="url(#limbHeat2)" transform="rotate(5, 162, 405)" />
       </svg>
     </div>
   );

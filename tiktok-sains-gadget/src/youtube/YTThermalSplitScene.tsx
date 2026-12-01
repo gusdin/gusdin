@@ -80,12 +80,13 @@ export const YTThermalSplitScene = () => {
           }}
         >
           <svg width="180" height="340" viewBox="0 0 200 380" fill="none">
-            <circle cx="100" cy="48" r="44" fill="#6050a0" />
-            <rect x="58" y="90" width="84" height="140" rx="12" fill="#6050a0" />
-            <rect x="20" y="94" width="38" height="110" rx="10" fill="#6050a0" />
-            <rect x="142" y="94" width="38" height="110" rx="10" fill="#6050a0" />
-            <rect x="58" y="228" width="36" height="140" rx="10" fill="#6050a0" />
-            <rect x="106" y="228" width="36" height="140" rx="10" fill="#6050a0" />
+            <ellipse cx="100" cy="46" rx="42" ry="46" fill="#6050a0" />
+            <rect x="88" y="88" width="24" height="26" rx="8" fill="#6050a0" />
+            <path d="M 36,112 C 32,130 34,210 48,268 L 60,276 L 140,276 L 152,268 C 166,210 168,130 164,112 C 148,108 128,106 100,106 C 72,106 52,108 36,112 Z" fill="#6050a0" />
+            <ellipse cx="22" cy="192" rx="18" ry="68" fill="#6050a0" transform="rotate(8, 22, 192)" />
+            <ellipse cx="178" cy="192" rx="18" ry="68" fill="#6050a0" transform="rotate(-8, 178, 192)" />
+            <ellipse cx="78" cy="330" rx="22" ry="80" fill="#6050a0" transform="rotate(-4, 78, 330)" />
+            <ellipse cx="122" cy="330" rx="22" ry="80" fill="#6050a0" transform="rotate(4, 122, 330)" />
           </svg>
         </div>
 

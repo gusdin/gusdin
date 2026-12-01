@@ -1,5 +1,5 @@
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { FilmGrain, SeriesBadge, Vignette, Watermark } from "./shared";
+import { FilmGrain, HumanSilhouette, SeriesBadge, Vignette, Watermark } from "./shared";
 
 const TEXT_STYLE = {
   fontSize: 72,
@@ -66,17 +66,10 @@ export const YTEndLoopScene = () => {
           bottom: 400,
           left: "50%",
           translate: "-50% 0px",
-          opacity: silhouetteIn * silhouetteOut * 0.18,
+          opacity: silhouetteIn * silhouetteOut,
         }}
       >
-        <svg width="200" height="380" viewBox="0 0 200 380" fill="none">
-          <circle cx="100" cy="48" r="44" fill="#4a3080" />
-          <rect x="58" y="90" width="84" height="140" rx="12" fill="#4a3080" />
-          <rect x="20" y="94" width="38" height="110" rx="10" fill="#4a3080" />
-          <rect x="142" y="94" width="38" height="110" rx="10" fill="#4a3080" />
-          <rect x="58" y="228" width="36" height="140" rx="10" fill="#4a3080" />
-          <rect x="106" y="228" width="36" height="140" rx="10" fill="#4a3080" />
-        </svg>
+        <HumanSilhouette opacity={0.18} color="#4a3080" width={200} />
       </div>
 
       {/* Bottom gradient */}

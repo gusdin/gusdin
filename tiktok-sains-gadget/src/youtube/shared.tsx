@@ -1,4 +1,4 @@
-import { useCurrentFrame } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 
 export const SeriesBadge = ({ title = "INFRARED SCIENCE" }: { title?: string }) => (
   <div
@@ -27,32 +27,45 @@ export const SeriesBadge = ({ title = "INFRARED SCIENCE" }: { title?: string }) 
   </div>
 );
 
-export const Watermark = ({ username = "@SainsGadget" }: { username?: string }) => (
-  <div
-    style={{
-      position: "absolute",
-      bottom: 640,
-      left: 0,
-      right: 0,
-      textAlign: "center",
-      zIndex: 11,
-      pointerEvents: "none",
-    }}
-  >
+export const Watermark = ({ username = "@SciVox" }: { username?: string }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const time = frame / fps;
+  const textW = 190;
+  const pad = 40;
+  const maxX = 1080 - textW - pad;
+  const maxY = 1920 - 50 - pad;
+  // DVD-bounce: different speeds so all 4 corners get visited
+  const rawX = (time * (maxX / 17)) % (2 * maxX);
+  const rawY = (time * (maxY / 11)) % (2 * maxY);
+  const left = rawX > maxX ? 2 * maxX - rawX : rawX;
+  const top = rawY > maxY ? 2 * maxY - rawY : rawY;
+  return (
     <div
       style={{
-        color: "#00e5ff",
-        fontSize: 34,
-        fontWeight: 700,
-        fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
-        letterSpacing: 2,
-        textShadow: "0 2px 8px rgba(0,0,0,0.6)",
+        position: "absolute",
+        left,
+        top,
+        zIndex: 11,
+        pointerEvents: "none",
       }}
     >
-      {username}
+      <div
+        style={{
+          color: "rgba(0,229,255,0.65)",
+          fontSize: 32,
+          fontWeight: 700,
+          fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+          letterSpacing: 2,
+          textShadow: "0 2px 8px rgba(0,0,0,0.6)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {username}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const LetterboxBars = ({ size = 110 }: { size?: number }) => (
   <>
@@ -102,6 +115,9 @@ export const thermalColor = (heat: number, alpha = 1): string => {
   return `rgba(5,0,40,${alpha})`;
 };
 
+// Shared organic torso path (200×380 viewBox) — shoulders wide, waist narrow, hips flared
+const TORSO_PATH = "M 36,112 C 32,130 34,210 48,268 L 60,276 L 140,276 L 152,268 C 166,210 168,130 164,112 C 148,108 128,106 100,106 C 72,106 52,108 36,112 Z";
+
 export const ThermalBody = ({
   scanProgress = 1,
   glowColor,
@@ -112,13 +128,12 @@ export const ThermalBody = ({
   width?: number;
 }) => {
   const h = width * 1.9;
-  const headR = width * 0.22;
   const glow = glowColor ?? `rgba(255,120,0,${scanProgress * 0.4})`;
 
-  const bodyGrad = (y: number) => {
-    const p = Math.min(1, scanProgress * 1.3 - y * 0.5);
-    if (p <= 0) return "rgba(10,5,30,0.95)";
-    return `radial-gradient(ellipse at 50% 40%, ${thermalColor(0.9, p)} 0%, ${thermalColor(0.72, p)} 35%, ${thermalColor(0.48, p)} 65%, ${thermalColor(0.2, p * 0.6)} 100%)`;
+  const getColor = (zone: number): string => {
+    const p = Math.min(1, Math.max(0, scanProgress * 1.2 - zone * 0.4));
+    if (p <= 0) return "rgba(10,5,30,0.9)";
+    return thermalColor(0.25 + p * 0.65, 0.8 + p * 0.2);
   };
 
   return (
@@ -130,99 +145,47 @@ export const ThermalBody = ({
         filter: `drop-shadow(0 0 ${scanProgress * 30}px ${glow})`,
       }}
     >
-      {/* Head */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: "50%",
-          marginLeft: -headR,
-          width: headR * 2,
-          height: headR * 2,
-          borderRadius: "50%",
-          background: bodyGrad(0),
-        }}
-      />
-      {/* Neck */}
-      <div
-        style={{
-          position: "absolute",
-          top: headR * 1.85,
-          left: "50%",
-          marginLeft: -width * 0.09,
-          width: width * 0.18,
-          height: headR * 0.6,
-          background: bodyGrad(0.1),
-        }}
-      />
-      {/* Torso */}
-      <div
-        style={{
-          position: "absolute",
-          top: headR * 2.4,
-          left: "50%",
-          marginLeft: -width * 0.24,
-          width: width * 0.48,
-          height: h * 0.33,
-          borderRadius: 12,
-          background: bodyGrad(0.2),
-        }}
-      />
-      {/* Left arm */}
-      <div
-        style={{
-          position: "absolute",
-          top: headR * 2.5,
-          left: "50%",
-          marginLeft: -width * 0.46,
-          width: width * 0.14,
-          height: h * 0.28,
-          borderRadius: 8,
-          background: bodyGrad(0.35),
-          rotate: "8deg",
-        }}
-      />
-      {/* Right arm */}
-      <div
-        style={{
-          position: "absolute",
-          top: headR * 2.5,
-          left: "50%",
-          marginLeft: width * 0.3,
-          width: width * 0.14,
-          height: h * 0.28,
-          borderRadius: 8,
-          background: bodyGrad(0.35),
-          rotate: "-8deg",
-        }}
-      />
-      {/* Left leg */}
-      <div
-        style={{
-          position: "absolute",
-          top: headR * 2.4 + h * 0.33 + 6,
-          left: "50%",
-          marginLeft: -width * 0.24,
-          width: width * 0.2,
-          height: h * 0.32,
-          borderRadius: 8,
-          background: bodyGrad(0.55),
-        }}
-      />
-      {/* Right leg */}
-      <div
-        style={{
-          position: "absolute",
-          top: headR * 2.4 + h * 0.33 + 6,
-          left: "50%",
-          marginLeft: width * 0.02,
-          width: width * 0.2,
-          height: h * 0.32,
-          borderRadius: 8,
-          background: bodyGrad(0.55),
-        }}
-      />
+      <svg width={width} height={h} viewBox="0 0 200 380" fill="none" style={{ overflow: "visible" }}>
+        <ellipse cx="100" cy="46" rx="42" ry="46" fill={getColor(0)} />
+        <rect x="88" y="88" width="24" height="26" rx="8" fill={getColor(0.08)} />
+        <path d={TORSO_PATH} fill={getColor(0.2)} />
+        <ellipse cx="22" cy="192" rx="18" ry="68" fill={getColor(0.35)} transform="rotate(8, 22, 192)" />
+        <ellipse cx="178" cy="192" rx="18" ry="68" fill={getColor(0.35)} transform="rotate(-8, 178, 192)" />
+        <ellipse cx="78" cy="330" rx="22" ry="80" fill={getColor(0.55)} transform="rotate(-4, 78, 330)" />
+        <ellipse cx="122" cy="330" rx="22" ry="80" fill={getColor(0.55)} transform="rotate(4, 122, 330)" />
+      </svg>
     </div>
+  );
+};
+
+// Flat-color organic silhouette — used in Opening and EndLoop scenes
+export const HumanSilhouette = ({
+  opacity = 0.18,
+  color = "#4a3080",
+  width = 200,
+}: {
+  opacity?: number;
+  color?: string;
+  width?: number;
+}) => {
+  const h = width * 1.9;
+  return (
+    <svg
+      width={width}
+      height={h}
+      viewBox="0 0 200 380"
+      fill={color}
+      opacity={opacity}
+      style={{ overflow: "visible" }}
+    >
+      <ellipse cx="100" cy="46" rx="42" ry="46" />
+      <rect x="88" y="88" width="24" height="26" rx="8" />
+      <path d={TORSO_PATH} />
+      <ellipse cx="22" cy="192" rx="18" ry="68" transform="rotate(8, 22, 192)" />
+      <ellipse cx="178" cy="192" rx="18" ry="68" transform="rotate(-8, 178, 192)" />
+      <ellipse cx="78" cy="330" rx="22" ry="80" transform="rotate(-4, 78, 330)" />
+      <ellipse cx="122" cy="330" rx="22" ry="80" transform="rotate(4, 122, 330)" />
+    </svg>
   );
 };
 
