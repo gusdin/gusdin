@@ -1,5 +1,18 @@
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { CinematicText, FilmGrain, LetterboxBars, Vignette } from "./shared";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FilmGrain, SeriesBadge, Vignette, Watermark } from "./shared";
+
+const TEXT_STYLE = {
+  fontSize: 74,
+  fontWeight: 900,
+  fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+  color: "white" as const,
+  textTransform: "uppercase" as const,
+  WebkitTextStroke: "2px #000",
+  lineHeight: 1.1,
+  textAlign: "center" as const,
+};
+
+const CYAN = "#00e5ff";
 
 const BioPhoton = ({ x, y, delay, fps }: { x: number; y: number; delay: number; fps: number }) => {
   const frame = useCurrentFrame();
@@ -105,7 +118,7 @@ export const YTPlotTwistScene = () => {
       <div
         style={{
           position: "absolute",
-          bottom: 310,
+          bottom: 480,
           left: "50%",
           marginLeft: -130,
         }}
@@ -113,67 +126,66 @@ export const YTPlotTwistScene = () => {
         <BioluminescentBody progress={bodyGlow} />
       </div>
 
-      {/* Plot twist text */}
-      <Interactive.Div
-        name="PlotTwistLabel"
+      {/* Bottom gradient */}
+      <div
         style={{
           position: "absolute",
-          top: 230,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 800,
+          background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.65))",
+          zIndex: 12,
+        }}
+      />
+
+      <Watermark />
+
+      {/* Phase 1 text — intro */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 500,
           left: 60,
           right: 60,
+          zIndex: 15,
           opacity: text1In,
-          translate: `0px ${interpolate(frame, [0, fps * 0.8], ["20px", "0px"], { extrapolateRight: "clamp" })}`,
         }}
       >
-        <CinematicText size={52} weight={300} color="rgba(140,200,255,0.75)" letterSpacing={2}
-          style={{ textTransform: "uppercase" }}>
-          Dan yang lebih mengejutkan...
-        </CinematicText>
-      </Interactive.Div>
+        <div style={{ ...TEXT_STYLE, fontSize: 56 }}>and something even</div>
+        <div style={{ ...TEXT_STYLE, fontSize: 56 }}>more shocking...</div>
+      </div>
 
-      <Interactive.Div
-        name="PlotTwistMain"
+      {/* Phase 2 text — reveal */}
+      <div
         style={{
           position: "absolute",
-          top: 360,
+          bottom: 180,
           left: 60,
           right: 60,
+          zIndex: 15,
           opacity: text2In,
-          scale: interpolate(frame, [fps * 1.5, fps * 2.5], ["0.95", "1"], { extrapolateRight: "clamp" }),
         }}
       >
-        <CinematicText size={68} weight={900} color="white" style={{ lineHeight: 1.2 }}>
-          Tubuhmu memancarkan{" "}
-          <span style={{ color: "#60d0ff", textShadow: "0 0 30px rgba(80,200,255,0.7)" }}>
-            cahaya nyata
-          </span>
-        </CinematicText>
-        <CinematicText size={44} weight={300} color="rgba(140,200,255,0.75)" style={{ marginTop: 16 }}>
-          bukan sekadar panas — tapi foton yang bisa difoto kamera khusus.
-        </CinematicText>
-
-        {/* Science label */}
-        <div
-          style={{
-            marginTop: 30,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 12,
-            background: "rgba(60,120,255,0.12)",
-            border: "1px solid rgba(80,160,255,0.3)",
-            borderRadius: 10,
-            padding: "12px 24px",
-            opacity: interpolate(frame, [fps * 2.5, fps * 3.5], [0, 1], { extrapolateRight: "clamp" }),
-          }}
-        >
-          <span style={{ fontSize: 36 }}>💡</span>
-          <CinematicText size={34} weight={400} color="rgba(140,200,255,0.85)">
-            Fenomena ini disebut Bioluminescence
-          </CinematicText>
+        <div style={TEXT_STYLE}>
+          <span style={{ color: CYAN }}>YOUR BODY</span>
         </div>
-      </Interactive.Div>
+        <div style={TEXT_STYLE}>emits real light</div>
+        <div style={{
+          marginTop: 16,
+          fontSize: 42,
+          fontWeight: 400,
+          fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+          color: "rgba(140,200,255,0.9)",
+          textAlign: "center",
+          letterSpacing: 1,
+          opacity: interpolate(frame, [fps * 2.5, fps * 3.5], [0, 1], { extrapolateRight: "clamp" }),
+        }}>
+          💡 This is called Bioluminescence
+        </div>
+      </div>
 
-      <LetterboxBars />
+      <SeriesBadge />
     </AbsoluteFill>
   );
 };

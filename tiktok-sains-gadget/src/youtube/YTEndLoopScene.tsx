@@ -1,5 +1,18 @@
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { CinematicText, FilmGrain, LetterboxBars, Vignette } from "./shared";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FilmGrain, SeriesBadge, Vignette, Watermark } from "./shared";
+
+const TEXT_STYLE = {
+  fontSize: 72,
+  fontWeight: 900,
+  fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+  color: "white" as const,
+  textTransform: "uppercase" as const,
+  WebkitTextStroke: "2px #000",
+  lineHeight: 1.1,
+  textAlign: "center" as const,
+};
+
+const CYAN = "#00e5ff";
 
 export const YTEndLoopScene = () => {
   const { fps } = useVideoConfig();
@@ -22,7 +35,7 @@ export const YTEndLoopScene = () => {
     easing: Easing.bezier(0.4, 0, 1, 1),
   });
 
-  // Silhouette re-appears (same as opening — creates seamless loop)
+  // Silhouette re-appears (same as opening)
   const silhouetteIn = interpolate(frame, [fps * 0.5, fps * 1.5], [0, 1], {
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
@@ -46,11 +59,11 @@ export const YTEndLoopScene = () => {
         }}
       />
 
-      {/* Same silhouette as opening — creates visual loop */}
+      {/* Silhouette — creates visual loop back to opening */}
       <div
         style={{
           position: "absolute",
-          bottom: 220,
+          bottom: 400,
           left: "50%",
           translate: "-50% 0px",
           opacity: silhouetteIn * silhouetteOut * 0.18,
@@ -66,66 +79,79 @@ export const YTEndLoopScene = () => {
         </svg>
       </div>
 
-      {/* Final cliffhanger text */}
-      <Interactive.Div
-        name="FinalText1"
+      {/* Bottom gradient */}
+      <div
         style={{
           position: "absolute",
-          top: 300,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 900,
+          background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.75))",
+          zIndex: 12,
+        }}
+      />
+
+      <Watermark />
+
+      {/* Line 1 */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 400,
           left: 60,
           right: 60,
+          zIndex: 15,
           opacity: text1In * (1 - fadeToBlack),
         }}
       >
-        <CinematicText size={58} weight={300} color="rgba(220,200,255,0.8)" letterSpacing={1}>
-          Jadi, kalau kamu bersembunyi dari makhluk seperti itu...
-        </CinematicText>
-      </Interactive.Div>
+        <div style={{ ...TEXT_STYLE, fontSize: 60 }}>
+          <span style={{ color: CYAN }}>if you&apos;re hiding</span>
+        </div>
+        <div style={{ ...TEXT_STYLE, fontSize: 60 }}>from a creature like that...</div>
+      </div>
 
-      <Interactive.Div
-        name="FinalText2"
+      {/* Line 2 */}
+      <div
         style={{
           position: "absolute",
-          top: 540,
+          bottom: 180,
           left: 60,
           right: 60,
+          zIndex: 15,
           opacity: text2In * (1 - fadeToBlack),
         }}
       >
-        <CinematicText
-          size={80}
-          weight={900}
-          color="white"
-          letterSpacing={2}
-          style={{
-            textTransform: "uppercase",
-            textShadow: "0 0 40px rgba(180,100,255,0.4)",
-            lineHeight: 1.15,
-          }}
-        >
-          ...kamu tidak pernah benar-benar{" "}
-          <span style={{ color: "#b46fff" }}>tersembunyi.</span>
-        </CinematicText>
-      </Interactive.Div>
+        <div style={TEXT_STYLE}>you were</div>
+        <div style={TEXT_STYLE}>
+          <span style={{ color: CYAN }}>never</span> truly hidden.
+        </div>
+      </div>
 
       {/* Loop hint */}
       <div
         style={{
           position: "absolute",
-          bottom: 180,
+          bottom: 100,
           left: 0,
           right: 0,
-          display: "flex",
-          justifyContent: "center",
-          opacity: interpolate(frame, [fps * 2, fps * 3], [0, 0.6], {
+          textAlign: "center",
+          zIndex: 15,
+          opacity: interpolate(frame, [fps * 2, fps * 3], [0, 0.7], {
             extrapolateRight: "clamp",
           }) * (1 - fadeToBlack),
         }}
       >
-        <CinematicText size={34} weight={300} color="rgba(180,140,255,0.6)" letterSpacing={4}
-          style={{ textTransform: "uppercase" }}>
-          ↩ Tonton dari awal untuk lebih banyak fakta
-        </CinematicText>
+        <div style={{
+          color: "rgba(180,140,255,0.6)",
+          fontSize: 32,
+          fontWeight: 300,
+          fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+          letterSpacing: 3,
+          textTransform: "uppercase",
+        }}>
+          ↩ Watch from the beginning
+        </div>
       </div>
 
       {/* Seamless fade to black overlay */}
@@ -135,11 +161,11 @@ export const YTEndLoopScene = () => {
           inset: 0,
           background: "#000",
           opacity: fadeToBlack,
-          zIndex: 15,
+          zIndex: 25,
         }}
       />
 
-      <LetterboxBars />
+      <SeriesBadge />
     </AbsoluteFill>
   );
 };

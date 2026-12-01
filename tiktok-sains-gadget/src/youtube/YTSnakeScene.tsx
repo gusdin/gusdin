@@ -1,5 +1,18 @@
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { CinematicText, FilmGrain, LetterboxBars, Vignette } from "./shared";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FilmGrain, SeriesBadge, Vignette, Watermark } from "./shared";
+
+const TEXT_STYLE = {
+  fontSize: 74,
+  fontWeight: 900,
+  fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+  color: "white" as const,
+  textTransform: "uppercase" as const,
+  WebkitTextStroke: "2px #000",
+  lineHeight: 1.1,
+  textAlign: "center" as const,
+};
+
+const CYAN = "#00e5ff";
 
 const SnakeVisionEdge = ({ frame, fps }: { frame: number; fps: number }) => {
   const points = Array.from({ length: 32 }, (_, i) => {
@@ -13,19 +26,13 @@ const SnakeVisionEdge = ({ frame, fps }: { frame: number; fps: number }) => {
   return (
     <svg style={{ position: "absolute", inset: 0 }} width="1080" height="1920" viewBox="0 0 1080 1920">
       <defs>
-        <mask id="snakeMask">
-          <rect width="1080" height="1920" fill="white" />
-          <ellipse cx="540" cy="960" rx="430" ry="600" fill="black" />
-        </mask>
         <radialGradient id="snakeGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="rgba(0,0,0,0)" />
           <stop offset="70%" stopColor="rgba(0,0,0,0.1)" />
           <stop offset="100%" stopColor="rgba(0,0,0,0.98)" />
         </radialGradient>
       </defs>
-      {/* Dark organic edge */}
       <rect width="1080" height="1920" fill="url(#snakeGlow)" />
-      {/* Organic border */}
       <polygon
         points={points.join(" ")}
         fill="none"
@@ -42,36 +49,31 @@ const HeatSignatureBody = ({ pulse }: { pulse: number }) => {
     <div style={{ position: "relative", filter: glow }}>
       <svg width="260" height="480" viewBox="0 0 260 480" fill="none">
         <defs>
-          <radialGradient id="headHeat" cx="50%" cy="50%" r="50%">
+          <radialGradient id="headHeat2" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="rgba(255,255,180,0.95)" />
             <stop offset="40%" stopColor="rgba(255,160,20,0.9)" />
             <stop offset="80%" stopColor="rgba(220,40,0,0.7)" />
             <stop offset="100%" stopColor="rgba(80,0,80,0.4)" />
           </radialGradient>
-          <radialGradient id="bodyHeat" cx="50%" cy="40%" r="60%">
+          <radialGradient id="bodyHeat2" cx="50%" cy="40%" r="60%">
             <stop offset="0%" stopColor="rgba(255,220,80,0.95)" />
             <stop offset="35%" stopColor="rgba(255,100,0,0.9)" />
             <stop offset="70%" stopColor="rgba(180,0,0,0.75)" />
             <stop offset="100%" stopColor="rgba(50,0,80,0.5)" />
           </radialGradient>
-          <radialGradient id="limbHeat" cx="50%" cy="50%" r="50%">
+          <radialGradient id="limbHeat2" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="rgba(200,60,0,0.85)" />
             <stop offset="60%" stopColor="rgba(100,0,80,0.7)" />
             <stop offset="100%" stopColor="rgba(30,0,60,0.4)" />
           </radialGradient>
         </defs>
-        {/* Head */}
-        <ellipse cx="130" cy="58" rx="52" ry="54" fill="url(#headHeat)" />
-        {/* Neck */}
+        <ellipse cx="130" cy="58" rx="52" ry="54" fill="url(#headHeat2)" />
         <rect x="110" y="106" width="40" height="28" fill="rgba(220,100,0,0.8)" />
-        {/* Body */}
-        <rect x="72" y="130" width="116" height="166" rx="14" fill="url(#bodyHeat)" />
-        {/* Arms */}
-        <rect x="22" y="136" width="52" height="128" rx="12" fill="url(#limbHeat)" />
-        <rect x="186" y="136" width="52" height="128" rx="12" fill="url(#limbHeat)" />
-        {/* Legs */}
-        <rect x="72" y="294" width="50" height="168" rx="12" fill="url(#limbHeat)" />
-        <rect x="138" y="294" width="50" height="168" rx="12" fill="url(#limbHeat)" />
+        <rect x="72" y="130" width="116" height="166" rx="14" fill="url(#bodyHeat2)" />
+        <rect x="22" y="136" width="52" height="128" rx="12" fill="url(#limbHeat2)" />
+        <rect x="186" y="136" width="52" height="128" rx="12" fill="url(#limbHeat2)" />
+        <rect x="72" y="294" width="50" height="168" rx="12" fill="url(#limbHeat2)" />
+        <rect x="138" y="294" width="50" height="168" rx="12" fill="url(#limbHeat2)" />
       </svg>
     </div>
   );
@@ -98,7 +100,6 @@ export const YTSnakeScene = () => {
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
 
-  // Snake organ indicator dots around edges
   const organDots = Array.from({ length: 12 }, (_, i) => ({
     id: i,
     angle: (i / 12) * Math.PI * 2,
@@ -127,7 +128,6 @@ export const YTSnakeScene = () => {
             fill={`rgba(80,200,100,${0.2 + pulse * 0.3})`}
           />
         ))}
-        {/* Detection arc lines */}
         <ellipse
           cx="540" cy="960" rx="380" ry="520"
           fill="none"
@@ -148,7 +148,7 @@ export const YTSnakeScene = () => {
       <div
         style={{
           position: "absolute",
-          bottom: 310,
+          bottom: 480,
           left: "50%",
           marginLeft: -130,
           opacity: bodyIn,
@@ -170,55 +170,71 @@ export const YTSnakeScene = () => {
         border: "1px solid rgba(60,160,80,0.3)",
         borderRadius: 8,
         padding: "8px 20px",
+        zIndex: 10,
       }}>
-        <CinematicText size={28} weight={400} color="rgba(80,200,100,0.8)" letterSpacing={4}
-          style={{ textTransform: "uppercase" }}>
-          🐍 Sudut Pandang Pit Organ
-        </CinematicText>
+        <div style={{
+          color: "rgba(80,200,100,0.8)",
+          fontSize: 28,
+          fontWeight: 400,
+          fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+          letterSpacing: 4,
+          textTransform: "uppercase",
+        }}>
+          🐍 Pit Organ View
+        </div>
       </div>
 
-      {/* Text */}
-      <Interactive.Div
-        name="SnakeText1"
+      {/* Bottom gradient */}
+      <div
         style={{
           position: "absolute",
-          top: 260,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 800,
+          background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.65))",
+          zIndex: 12,
+        }}
+      />
+
+      <Vignette intensity={0.6} />
+      <Watermark />
+
+      {/* Phase 1 text */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 320,
           left: 60,
           right: 60,
+          zIndex: 15,
           opacity: text1In,
         }}
       >
-        <CinematicText size={58} weight={900} color="white" style={{ lineHeight: 1.25 }}>
-          Yang lebih menarik...
-        </CinematicText>
-        <CinematicText size={52} weight={300} color="rgba(180,255,180,0.8)" style={{ marginTop: 12 }}>
-          ular bisa mendeteksi panas tubuhmu
-        </CinematicText>
-      </Interactive.Div>
+        <div style={TEXT_STYLE}>
+          <span style={{ color: CYAN }}>SNAKES</span> detect
+        </div>
+        <div style={TEXT_STYLE}>your body heat</div>
+      </div>
 
-      <Interactive.Div
-        name="SnakeText2"
+      {/* Phase 2 text */}
+      <div
         style={{
           position: "absolute",
-          bottom: 180,
+          bottom: 160,
           left: 60,
           right: 60,
+          zIndex: 15,
           opacity: text2In,
         }}
       >
-        <div style={{
-          background: "rgba(0,0,0,0.6)",
-          borderLeft: "3px solid rgba(80,200,100,0.6)",
-          padding: "16px 24px",
-        }}>
-          <CinematicText size={40} weight={400} color="rgba(140,255,140,0.9)" letterSpacing={1}>
-            Organ "pit" di hidung ular viper bekerja seperti sensor inframerah alami.
-          </CinematicText>
+        <div style={{ ...TEXT_STYLE, fontSize: 54 }}>
+          <span style={{ color: CYAN }}>pit organs</span> = natural
         </div>
-      </Interactive.Div>
+        <div style={{ ...TEXT_STYLE, fontSize: 54 }}>infrared sensor</div>
+      </div>
 
-      <Vignette intensity={0.6} />
-      <LetterboxBars />
+      <SeriesBadge />
     </AbsoluteFill>
   );
 };

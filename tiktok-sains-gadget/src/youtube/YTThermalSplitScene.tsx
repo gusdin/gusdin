@@ -1,5 +1,18 @@
-import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { CinematicText, FilmGrain, LetterboxBars, ThermalBody, Vignette } from "./shared";
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FilmGrain, SeriesBadge, ThermalBody, Vignette, Watermark } from "./shared";
+
+const TEXT_STYLE = {
+  fontSize: 68,
+  fontWeight: 900,
+  fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+  color: "white" as const,
+  textTransform: "uppercase" as const,
+  WebkitTextStroke: "2px #000",
+  lineHeight: 1.1,
+  textAlign: "center" as const,
+};
+
+const CYAN = "#00e5ff";
 
 export const YTThermalSplitScene = () => {
   const { fps } = useVideoConfig();
@@ -10,7 +23,7 @@ export const YTThermalSplitScene = () => {
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
 
-  const dividerX = interpolate(frame, [0, fps * 0.8], [540, 540], { extrapolateRight: "clamp" });
+  const dividerX = 540;
 
   const labelIn = interpolate(frame, [fps * 0.5, fps * 1.5], [0, 1], {
     extrapolateRight: "clamp",
@@ -29,11 +42,21 @@ export const YTThermalSplitScene = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
+  const LABEL_STYLE = {
+    color: "white" as const,
+    fontSize: 30,
+    fontWeight: 700 as const,
+    fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+    letterSpacing: 2,
+    textTransform: "uppercase" as const,
+    WebkitTextStroke: "1px #000",
+  };
+
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <FilmGrain />
 
-      {/* LEFT SIDE — normal vision (dark, almost nothing) */}
+      {/* LEFT SIDE — normal vision */}
       <div
         style={{
           position: "absolute",
@@ -50,7 +73,7 @@ export const YTThermalSplitScene = () => {
         <div
           style={{
             position: "absolute",
-            bottom: 220,
+            bottom: 350,
             left: "50%",
             translate: "-50% 0px",
             opacity: 0.08,
@@ -70,7 +93,7 @@ export const YTThermalSplitScene = () => {
         <div
           style={{
             position: "absolute",
-            top: 220,
+            top: 180,
             left: 0,
             right: 0,
             display: "flex",
@@ -84,10 +107,7 @@ export const YTThermalSplitScene = () => {
             borderRadius: 8,
             padding: "10px 24px",
           }}>
-            <CinematicText size={30} weight={400} color="rgba(200,180,255,0.7)" letterSpacing={3}
-              style={{ textTransform: "uppercase" }}>
-              👁 Mata Manusia
-            </CinematicText>
+            <div style={LABEL_STYLE}>👁 Human Eye</div>
           </div>
         </div>
       </div>
@@ -109,7 +129,7 @@ export const YTThermalSplitScene = () => {
         <div
           style={{
             position: "absolute",
-            bottom: 220,
+            bottom: 350,
             left: "50%",
             translate: `-${scanGlitch}px 0px`,
             marginLeft: -110,
@@ -135,7 +155,7 @@ export const YTThermalSplitScene = () => {
         <div
           style={{
             position: "absolute",
-            top: 220,
+            top: 180,
             left: 0,
             right: 0,
             display: "flex",
@@ -149,10 +169,7 @@ export const YTThermalSplitScene = () => {
             borderRadius: 8,
             padding: "10px 24px",
           }}>
-            <CinematicText size={30} weight={400} color="rgba(255,160,60,0.9)" letterSpacing={3}
-              style={{ textTransform: "uppercase" }}>
-              📷 Kamera Termal
-            </CinematicText>
+            <div style={{ ...LABEL_STYLE, color: "rgba(255,160,60,0.9)" }}>📷 Thermal Camera</div>
           </div>
         </div>
       </div>
@@ -172,36 +189,44 @@ export const YTThermalSplitScene = () => {
         }}
       />
 
+      {/* Bottom gradient */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 800,
+          background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.7))",
+          zIndex: 12,
+        }}
+      />
+
+      <Vignette intensity={0.8} />
+      <Watermark />
+
       {/* Bottom text */}
-      <Interactive.Div
-        name="CompareText"
+      <div
         style={{
           position: "absolute",
           bottom: 180,
           left: 60,
           right: 60,
+          zIndex: 15,
           opacity: textIn,
-          zIndex: 10,
         }}
       >
-        <div style={{
-          background: "rgba(0,0,0,0.7)",
-          borderTop: "2px solid rgba(0,230,180,0.5)",
-          padding: "24px 0 10px",
-          textAlign: "center",
-        }}>
-          <CinematicText size={50} weight={900} color="white">
-            Mata manusia tidak bisa melihatnya.
-          </CinematicText>
-          <CinematicText size={44} weight={300} color="rgba(0,230,180,0.85)" letterSpacing={1}
-            style={{ marginTop: 10 }}>
-            Tapi kamera termal? Langsung terdeteksi.
-          </CinematicText>
+        <div style={TEXT_STYLE}>
+          <span style={{ color: CYAN }}>HUMAN EYE?</span>
         </div>
-      </Interactive.Div>
+        <div style={TEXT_STYLE}>sees nothing.</div>
+        <div style={{ ...TEXT_STYLE, marginTop: 8 }}>
+          <span style={{ color: CYAN }}>THERMAL CAMERA?</span>
+        </div>
+        <div style={TEXT_STYLE}>detected instantly.</div>
+      </div>
 
-      <Vignette intensity={0.8} />
-      <LetterboxBars />
+      <SeriesBadge />
     </AbsoluteFill>
   );
 };

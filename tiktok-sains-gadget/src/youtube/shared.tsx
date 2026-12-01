@@ -1,5 +1,59 @@
 import { useCurrentFrame } from "remotion";
 
+export const SeriesBadge = ({ title = "INFRARED SCIENCE" }: { title?: string }) => (
+  <div
+    style={{
+      position: "absolute",
+      top: 60,
+      right: 60,
+      background: "#000",
+      padding: "12px 22px",
+      zIndex: 30,
+    }}
+  >
+    <div
+      style={{
+        color: "white",
+        fontSize: 30,
+        fontWeight: 700,
+        fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+        letterSpacing: 1,
+        textTransform: "uppercase",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {title}
+    </div>
+  </div>
+);
+
+export const Watermark = ({ username = "@SainsGadget" }: { username?: string }) => (
+  <div
+    style={{
+      position: "absolute",
+      bottom: 640,
+      left: 0,
+      right: 0,
+      textAlign: "center",
+      zIndex: 11,
+      pointerEvents: "none",
+    }}
+  >
+    <div
+      style={{
+        color: "#00e5ff",
+        fontSize: 34,
+        fontWeight: 700,
+        fontFamily: "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+        letterSpacing: 2,
+        textShadow: "0 2px 8px rgba(0,0,0,0.6)",
+      }}
+    >
+      {username}
+    </div>
+  </div>
+);
+
 export const LetterboxBars = ({ size = 110 }: { size?: number }) => (
   <>
     <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: size, background: "#000", zIndex: 20 }} />
