@@ -15,9 +15,8 @@ const TEXT_STYLE = {
 const CYAN = "#00e5ff";
 
 export const YTEndLoopScene = () => {
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames: dur } = useVideoConfig();
   const frame = useCurrentFrame();
-  const dur = 4 * fps; // 120 frames
 
   const text1In = interpolate(frame, [0, fps * 0.8], [0, 1], {
     extrapolateRight: "clamp",
@@ -29,8 +28,8 @@ export const YTEndLoopScene = () => {
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
 
-  // Fade to black at the end for seamless loop
-  const fadeToBlack = interpolate(frame, [fps * 3, dur], [0, 1], {
+  // Fade to black in the last 1.5 seconds for seamless loop
+  const fadeToBlack = interpolate(frame, [dur - 45, dur], [0, 1], {
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.4, 0, 1, 1),
   });

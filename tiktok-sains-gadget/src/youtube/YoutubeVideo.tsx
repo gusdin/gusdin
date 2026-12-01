@@ -11,7 +11,7 @@ const T = 15; // transition frames
 
 export const YoutubeVideo = () => (
   <TransitionSeries>
-    <TransitionSeries.Sequence name="Opening" durationInFrames={90}>
+    <TransitionSeries.Sequence name="Opening" durationInFrames={150}>
       <YTOpeningScene />
     </TransitionSeries.Sequence>
 
@@ -20,7 +20,7 @@ export const YoutubeVideo = () => (
       timing={linearTiming({ durationInFrames: T })}
     />
 
-    <TransitionSeries.Sequence name="Infrared" durationInFrames={210}>
+    <TransitionSeries.Sequence name="Infrared" durationInFrames={270}>
       <YTInfraredScene />
     </TransitionSeries.Sequence>
 
@@ -29,7 +29,7 @@ export const YoutubeVideo = () => (
       timing={linearTiming({ durationInFrames: T })}
     />
 
-    <TransitionSeries.Sequence name="ThermalSplit" durationInFrames={150}>
+    <TransitionSeries.Sequence name="ThermalSplit" durationInFrames={210}>
       <YTThermalSplitScene />
     </TransitionSeries.Sequence>
 
@@ -38,7 +38,7 @@ export const YoutubeVideo = () => (
       timing={linearTiming({ durationInFrames: T })}
     />
 
-    <TransitionSeries.Sequence name="Snake" durationInFrames={180}>
+    <TransitionSeries.Sequence name="Snake" durationInFrames={270}>
       <YTSnakeScene />
     </TransitionSeries.Sequence>
 
@@ -47,7 +47,7 @@ export const YoutubeVideo = () => (
       timing={linearTiming({ durationInFrames: T })}
     />
 
-    <TransitionSeries.Sequence name="PlotTwist" durationInFrames={150}>
+    <TransitionSeries.Sequence name="PlotTwist" durationInFrames={360}>
       <YTPlotTwistScene />
     </TransitionSeries.Sequence>
 
@@ -56,7 +56,7 @@ export const YoutubeVideo = () => (
       timing={linearTiming({ durationInFrames: T })}
     />
 
-    <TransitionSeries.Sequence name="EndLoop" durationInFrames={120}>
+    <TransitionSeries.Sequence name="EndLoop" durationInFrames={255}>
       <YTEndLoopScene />
     </TransitionSeries.Sequence>
   </TransitionSeries>
