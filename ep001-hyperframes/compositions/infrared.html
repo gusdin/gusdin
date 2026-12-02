@@ -3,13 +3,31 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #07040f;
+      background: #030810;
       overflow: hidden;
+    }
+    /* Thermal grid overlay — IR cam aesthetic */
+    #root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,180,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,180,255,0.02) 1px, transparent 1px);
+      background-size: 54px 54px;
+      pointer-events: none;
+      z-index: 50;
     }
     #ir-cam {
       position: absolute;
       inset: 0;
       transform-origin: 50% 50%;
+    }
+    /* Dark jungle bg */
+    #ir-jungle {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
     #ir-title {
       position: absolute;
@@ -118,10 +136,57 @@
       color: #ff6b2b;
       font-weight: 800;
     }
+    /* Scan line effect */
+    #ir-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.055) 3px, rgba(0,0,0,0.055) 4px
+      );
+      pointer-events: none;
+      z-index: 48;
+    }
   </style>
 
   <div id="root" data-composition-id="infrared" data-width="1080" data-height="1920">
     <div id="ir-cam">
+
+      <!-- Dark jungle atmosphere background -->
+      <div id="ir-jungle" class="clip" data-start="0" data-duration="9" data-track-index="1">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" overflow="hidden" style="position:absolute;inset:0">
+          <!-- Deep dark background -->
+          <rect width="1080" height="1920" fill="#030810"/>
+          <!-- Night sky gradient upper area -->
+          <rect width="1080" height="800" fill="url(#ir-sky-g)" opacity="0.7"/>
+          <defs>
+            <linearGradient id="ir-sky-g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#040814"/>
+              <stop offset="100%" stop-color="#030810" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Left foliage — dark jungle -->
+          <path d="M -100,100 C 60,0 180,250 100,500 C 70,420 50,250 -100,100 Z" fill="#040c04" opacity="0.95"/>
+          <path d="M -120,500 C 60,380 200,620 80,900 C 40,800 20,600 -120,500 Z" fill="#030b03" opacity="0.9"/>
+          <path d="M -60,950 C 120,850 240,1080 130,1380 C 90,1280 60,1050 -60,950 Z" fill="#040c04" opacity="0.85"/>
+          <path d="M -100,1400 C 80,1300 180,1520 100,1750 C 60,1680 30,1480 -100,1400 Z" fill="#030a03" opacity="0.9"/>
+          <!-- Left vines/stems -->
+          <line x1="-10" y1="1920" x2="80" y2="400" stroke="#040e04" stroke-width="40" stroke-linecap="round" opacity="0.9"/>
+          <line x1="30" y1="1920" x2="150" y2="600" stroke="#030b03" stroke-width="24" stroke-linecap="round" opacity="0.7"/>
+          <!-- Right foliage -->
+          <path d="M 1180,150 C 1020,250 900,480 980,780 C 1020,680 1030,440 1180,150 Z" fill="#040c04" opacity="0.95"/>
+          <path d="M 1200,580 C 1020,460 900,720 980,1020 C 1020,920 1030,720 1200,580 Z" fill="#030b03" opacity="0.9"/>
+          <path d="M 1150,1050 C 980,960 880,1200 970,1500 C 1010,1400 1010,1150 1150,1050 Z" fill="#040c04" opacity="0.85"/>
+          <path d="M 1120,1480 C 960,1380 880,1620 960,1850 C 1000,1780 1000,1540 1120,1480 Z" fill="#030a03" opacity="0.9"/>
+          <!-- Right stems -->
+          <line x1="1090" y1="1920" x2="980" y2="420" stroke="#040e04" stroke-width="44" stroke-linecap="round" opacity="0.9"/>
+          <line x1="1050" y1="1920" x2="930" y2="650" stroke="#030b03" stroke-width="22" stroke-linecap="round" opacity="0.65"/>
+          <!-- Bottom corner foliage -->
+          <path d="M 0,1800 C 180,1720 360,1820 260,1920 L 0,1920 Z" fill="#040c04" opacity="0.95"/>
+          <path d="M 820,1840 C 960,1760 1080,1860 1080,1920 L 820,1920 Z" fill="#040c04" opacity="0.9"/>
+        </svg>
+      </div>
 
       <div id="ir-title" class="clip" data-start="0" data-duration="9" data-track-index="2">
         <span>What is <em>infrared</em>?</span>
@@ -147,25 +212,33 @@
         <div id="ir-aura-i"></div>
       </div>
 
+      <!-- IR figure — human in infrared orange, improved shape -->
       <div id="ir-figure-wrap" class="clip" data-start="1.0" data-duration="8" data-track-index="3">
-        <svg id="ir-figure-svg" width="200" height="400" viewBox="0 0 160 320" fill-opacity="0.75">
+        <svg id="ir-figure-svg" width="200" height="400" viewBox="0 0 160 320" fill-opacity="0.85">
+          <!-- HEAD -->
           <g id="ir-head-g">
-            <circle cx="80" cy="34" r="30" fill="#ff6b2b"/>
+            <circle cx="80" cy="30" r="26" fill="#ff6b2b"/>
           </g>
+          <!-- BODY — proper torso with shoulder width -->
           <g id="ir-body-g">
-            <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="#ff6b2b"/>
+            <path d="M73,54 L87,54 C104,56 118,66 120,82 L120,185 C120,195 114,202 104,203 L56,203 C46,202 40,195 40,185 L40,82 C42,66 56,56 73,54 Z" fill="#ff6b2b"/>
+            <rect x="72" y="52" width="16" height="6" rx="3" fill="#ff6b2b"/>
           </g>
+          <!-- LEFT ARM -->
           <g id="ir-arm-l-g">
-            <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="#ff6b2b"/>
+            <path d="M43,82 C33,90 21,110 17,132 L13,170 C12,180 16,187 25,189 L36,190 C44,190 48,185 48,177 L52,140 L54,88 Z" fill="#ff6b2b"/>
           </g>
+          <!-- RIGHT ARM — raises toward spectrum -->
           <g id="ir-arm-r-g">
-            <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="#ff6b2b"/>
+            <path d="M117,82 C127,90 139,110 143,132 L147,170 C148,180 144,187 135,189 L124,190 C116,190 112,185 112,177 L108,140 L106,88 Z" fill="#ff6b2b"/>
           </g>
+          <!-- LEFT LEG -->
           <g id="ir-leg-l-g">
-            <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="#ff6b2b"/>
+            <path d="M56,203 L52,255 L48,285 L44,312 C43,317 46,320 53,320 L67,320 C74,320 76,317 75,312 L72,285 L68,255 L64,203 Z" fill="#ff6b2b"/>
           </g>
+          <!-- RIGHT LEG -->
           <g id="ir-leg-r-g">
-            <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="#ff6b2b"/>
+            <path d="M104,203 L108,255 L112,285 L116,312 C117,317 114,320 107,320 L93,320 C86,320 84,317 85,312 L88,285 L92,255 L96,203 Z" fill="#ff6b2b"/>
           </g>
         </svg>
       </div>
@@ -175,14 +248,18 @@
       </div>
 
     </div>
+    <!-- Scan lines overlay -->
+    <div id="ir-scanlines"></div>
   </div>
 
   <script>
   (function() {
-    gsap.set("#ir-arm-l-g", { svgOrigin: "47 96" });
-    gsap.set("#ir-arm-r-g", { svgOrigin: "113 96" });
-    gsap.set("#ir-body-g",  { svgOrigin: "80 145" });
-    gsap.set("#ir-head-g",  { svgOrigin: "80 34" });
+    gsap.set("#ir-arm-l-g", { svgOrigin: "43 82" });
+    gsap.set("#ir-arm-r-g", { svgOrigin: "117 82" });
+    gsap.set("#ir-body-g",  { svgOrigin: "80 128" });
+    gsap.set("#ir-head-g",  { svgOrigin: "80 30" });
+    gsap.set("#ir-leg-l-g", { svgOrigin: "60 203" });
+    gsap.set("#ir-leg-r-g", { svgOrigin: "100 203" });
 
     var tl = gsap.timeline({ paused: true });
 
@@ -240,6 +317,14 @@
     tl.fromTo("#ir-arm-l-g", { rotation: -6, immediateRender: false }, { rotation: 5, duration: 1.4, ease: "sine.inOut" }, 3.4);
     tl.fromTo("#ir-arm-l-g", { rotation: 5, immediateRender: false }, { rotation: -4, duration: 1.4, ease: "sine.inOut" }, 4.8);
     tl.fromTo("#ir-arm-l-g", { rotation: -4, immediateRender: false }, { rotation: 4, duration: 1.4, ease: "sine.inOut" }, 6.2);
+
+    /* ── legs subtle sway ── */
+    tl.fromTo("#ir-leg-l-g", { rotation: 0 }, { rotation: -3, duration: 1.5, ease: "sine.inOut" }, 2.0);
+    tl.fromTo("#ir-leg-l-g", { rotation: -3, immediateRender: false }, { rotation: 2, duration: 1.5, ease: "sine.inOut" }, 3.5);
+    tl.fromTo("#ir-leg-l-g", { rotation: 2, immediateRender: false }, { rotation: -2, duration: 1.5, ease: "sine.inOut" }, 5.0);
+    tl.fromTo("#ir-leg-r-g", { rotation: 0 }, { rotation: 3, duration: 1.5, ease: "sine.inOut" }, 2.0);
+    tl.fromTo("#ir-leg-r-g", { rotation: 3, immediateRender: false }, { rotation: -2, duration: 1.5, ease: "sine.inOut" }, 3.5);
+    tl.fromTo("#ir-leg-r-g", { rotation: -2, immediateRender: false }, { rotation: 2, duration: 1.5, ease: "sine.inOut" }, 5.0);
 
     /* ── breathing ── */
     tl.fromTo("#ir-body-g", { scaleY: 1 }, { scaleY: 1.025, duration: 1.2, ease: "sine.inOut" }, 2.0);

@@ -3,26 +3,44 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #060e06;
+      background: #040c04;
       overflow: hidden;
+    }
+    /* Thermal grid overlay */
+    #root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,80,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,80,0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 50;
     }
     #sn-cam {
       position: absolute;
       inset: 0;
       transform-origin: 50% 50%;
     }
+    #sn-jungle {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    #sn-jungle-i { position: absolute; inset: 0; }
     #sn-bg-glow {
       position: absolute;
       width: 700px;
       height: 700px;
       left: 190px;
       top: 500px;
-      z-index: 1;
+      z-index: 2;
     }
     #sn-bg-glow-i {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, rgba(50,180,30,0.18) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(50,180,30,0.14) 0%, transparent 70%);
       border-radius: 50%;
     }
     #sn-title {
@@ -42,19 +60,16 @@
       display: block;
       line-height: 1.1;
     }
-    .sn-title-line em {
-      color: #4cd964;
-      font-style: normal;
-    }
+    .sn-title-line em { color: #4cd964; font-style: normal; }
     #sn-figure {
       position: absolute;
-      left: 280px;
+      left: 240px;
       top: 500px;
       z-index: 8;
     }
     #sn-cone {
       position: absolute;
-      left: 540px;
+      left: 490px;
       top: 580px;
       z-index: 6;
     }
@@ -74,10 +89,7 @@
       line-height: 1.4;
       margin: 0;
     }
-    #sn-body p strong {
-      color: #4cd964;
-      font-weight: 800;
-    }
+    #sn-body p strong { color: #4cd964; font-weight: 800; }
     #sn-fact {
       position: absolute;
       bottom: 420px;
@@ -86,8 +98,8 @@
       z-index: 15;
     }
     #sn-fact-i {
-      background: rgba(76,217,100,0.15);
-      border: 2px solid rgba(76,217,100,0.5);
+      background: rgba(76,217,100,0.12);
+      border: 2px solid rgba(76,217,100,0.45);
       border-radius: 20px;
       padding: 28px 36px;
       text-align: center;
@@ -100,74 +112,162 @@
       margin: 0;
       line-height: 1.3;
     }
+    /* Scan lines */
+    #sn-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.05) 3px, rgba(0,0,0,0.05) 4px
+      );
+      pointer-events: none;
+      z-index: 48;
+    }
   </style>
 
   <div id="root" data-composition-id="snake" data-width="1080" data-height="1920">
     <div id="sn-cam">
 
-      <div id="sn-bg-glow" class="clip" data-start="0.5" data-duration="8.5" data-track-index="1">
+      <!-- Jungle atmosphere -->
+      <div id="sn-jungle" class="clip" data-start="0" data-duration="9" data-track-index="1">
+        <div id="sn-jungle-i">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+            <rect width="1080" height="1920" fill="#030b03"/>
+            <!-- Left foliage - dense -->
+            <path d="M -150,100 C 100,80 200,350 80,600 C 40,500 60,280 -150,100 Z" fill="#081503" opacity="0.95"/>
+            <path d="M -100,400 C 80,300 200,550 100,800 C 50,700 60,480 -100,400 Z" fill="#071203" opacity="0.9"/>
+            <path d="M -120,750 C 60,650 180,880 90,1150 C 40,1050 50,820 -120,750 Z" fill="#081503" opacity="0.85"/>
+            <path d="M -80,1100 C 100,980 220,1200 110,1480 C 60,1380 65,1140 -80,1100 Z" fill="#071203" opacity="0.8"/>
+            <!-- Left stems -->
+            <line x1="-10" y1="1920" x2="100" y2="400" stroke="#051003" stroke-width="55" stroke-linecap="round" opacity="0.95"/>
+            <line x1="30" y1="1920" x2="140" y2="600" stroke="#040e02" stroke-width="35" stroke-linecap="round" opacity="0.75"/>
+            <line x1="-30" y1="1920" x2="80" y2="800" stroke="#040e02" stroke-width="25" stroke-linecap="round" opacity="0.6"/>
+            <!-- Right foliage - dense -->
+            <path d="M 1230,150 C 980,220 860,480 970,750 C 1010,650 1010,420 1230,150 Z" fill="#081503" opacity="0.95"/>
+            <path d="M 1200,500 C 1000,420 880,650 980,920 C 1020,820 1020,600 1200,500 Z" fill="#071203" opacity="0.9"/>
+            <path d="M 1150,900 C 980,800 880,1050 970,1320 C 1010,1220 1010,980 1150,900 Z" fill="#081503" opacity="0.85"/>
+            <!-- Right stems -->
+            <line x1="1090" y1="1920" x2="960" y2="380" stroke="#051003" stroke-width="60" stroke-linecap="round" opacity="0.95"/>
+            <line x1="1050" y1="1920" x2="930" y2="620" stroke="#040e02" stroke-width="38" stroke-linecap="round" opacity="0.75"/>
+            <!-- Bottom undergrowth -->
+            <path d="M 0,1800 C 300,1720 500,1850 400,1920 L 0,1920 Z" fill="#071203" opacity="0.9"/>
+            <path d="M 650,1820 C 850,1740 1080,1860 1080,1920 L 650,1920 Z" fill="#071203" opacity="0.9"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="sn-bg-glow" class="clip" data-start="0.5" data-duration="8.5" data-track-index="2">
         <div id="sn-bg-glow-i"></div>
       </div>
 
-      <div id="sn-title" class="clip" data-start="0" data-duration="9" data-track-index="2">
+      <div id="sn-title" class="clip" data-start="0" data-duration="9" data-track-index="3">
         <span class="sn-title-line" id="sn-line1">Snakes <em>see</em></span>
         <span class="sn-title-line" id="sn-line2"><em>your heat.</em></span>
       </div>
 
-      <div id="sn-figure" class="clip" data-start="0.5" data-duration="8.5" data-track-index="3">
-        <svg id="sn-figure-svg" width="220" height="320" viewBox="0 0 220 320">
-          <ellipse cx="60" cy="260" rx="55" ry="22" fill="#2a4a1a"/>
-          <path d="M20,250 C20,200 10,150 25,100 C35,65 55,45 80,42 C110,38 130,55 140,80 C155,110 150,150 148,190 C146,230 155,250 160,260" stroke="#3a6a2a" stroke-width="38" fill="none" stroke-linecap="round"/>
+      <!-- Snake figure — realistic pit viper redesign -->
+      <div id="sn-figure" class="clip" data-start="0.5" data-duration="8.5" data-track-index="4">
+        <svg id="sn-figure-svg" width="260" height="340" viewBox="0 0 260 340">
+          <!-- Ground shadow under coil -->
+          <ellipse cx="100" cy="325" rx="88" ry="14" fill="rgba(0,0,0,0.35)"/>
+
+          <!-- BODY COIL — main green stroke -->
+          <path
+            d="M 22,296 C 10,264 14,220 40,194 C 66,168 96,164 118,180 C 140,196 148,228 134,252 C 120,276 90,282 66,266 C 42,250 42,224 56,208 C 70,192 96,190 114,206 C 132,222 132,246 116,254"
+            fill="none" stroke="#4a7a2e" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Scale diamond pattern — dark overlay -->
+          <path
+            d="M 22,296 C 10,264 14,220 40,194 C 66,168 96,164 118,180 C 140,196 148,228 134,252 C 120,276 90,282 66,266 C 42,250 42,224 56,208 C 70,192 96,190 114,206 C 132,222 132,246 116,254"
+            fill="none" stroke="#2d5018" stroke-width="22" stroke-linecap="round" stroke-dasharray="7,18" stroke-dashoffset="4" opacity="0.8"/>
+
+          <!-- Belly streak — slightly lighter -->
+          <path
+            d="M 22,296 C 10,264 14,220 40,194 C 66,168 96,164 118,180 C 140,196 148,228 134,252 C 120,276 90,282 66,266 C 42,250 42,224 56,208 C 70,192 96,190 114,206 C 132,222 132,246 116,254"
+            fill="none" stroke="rgba(180,220,100,0.1)" stroke-width="10" stroke-linecap="round"/>
+
+          <!-- NECK — rising from coil toward upper right -->
+          <path d="M 116,254 C 120,236 132,208 148,182 C 154,170 158,160 160,150"
+            fill="none" stroke="#4a7a2e" stroke-width="22" stroke-linecap="round"/>
+          <path d="M 116,254 C 120,236 132,208 148,182 C 154,170 158,160 160,150"
+            fill="none" stroke="#2d5018" stroke-width="10" stroke-linecap="round" stroke-dasharray="5,13" opacity="0.7"/>
+
+          <!-- HEAD GROUP — wide triangular pit viper head, facing right -->
           <g id="sn-head-g">
-            <ellipse cx="152" cy="98" rx="28" ry="22" fill="#4a7a3a" transform="rotate(-20, 152, 98)"/>
-            <circle cx="143" cy="90" r="6" fill="#111"/>
-            <circle cx="162" cy="90" r="6" fill="#111"/>
-            <ellipse cx="147" cy="92" rx="4" ry="4" fill="#ff6600" fill-opacity="0.7"/>
-            <ellipse cx="162" cy="92" rx="4" ry="4" fill="#ff6600" fill-opacity="0.7"/>
+            <!-- Head depth shadow -->
+            <ellipse cx="174" cy="112" rx="34" ry="24" fill="rgba(0,0,0,0.3)" transform="translate(3,3)"/>
+            <!-- Main head — wide wedge, clearly wider than neck = pit viper trait -->
+            <ellipse cx="174" cy="112" rx="34" ry="24" fill="#5a8a3a"/>
+            <!-- Dorsal (top) darker stripe — scales on top of head -->
+            <path d="M 152,96 C 162,91 180,90 192,96 C 198,99 202,106 200,110 C 194,99 178,96 162,99 Z" fill="#3a6020" opacity="0.85"/>
+            <!-- Scale row lines on head -->
+            <path d="M 155,104 Q 174,100 196,108" fill="none" stroke="#3a5a1e" stroke-width="1.5" opacity="0.5"/>
+            <path d="M 152,114 Q 172,110 198,118" fill="none" stroke="#3a5a1e" stroke-width="1.5" opacity="0.5"/>
+            <!-- EYE — elliptical with VERTICAL SLIT PUPIL (key pit viper feature) -->
+            <ellipse cx="178" cy="104" rx="9" ry="8" fill="#c8a010"/>
+            <ellipse cx="178" cy="104" rx="3" ry="7.5" fill="#100804"/>
+            <circle cx="176" cy="101" r="2.2" fill="rgba(255,255,255,0.45)"/>
+            <!-- Eyelid ridge above -->
+            <path d="M 170,98 Q 178,95 186,98" fill="none" stroke="#3a5a1e" stroke-width="2" opacity="0.7"/>
+            <!-- HEAT PIT ORGAN — small dark pit between eye and nostril; diagnostic feature -->
+            <circle cx="190" cy="112" r="4.5" fill="#0a0804"/>
+            <circle cx="190" cy="112" r="2.2" fill="#1a0a04" opacity="0.5"/>
+            <!-- NOSTRIL -->
+            <ellipse cx="198" cy="120" rx="3" ry="2.5" fill="#181208" opacity="0.9"/>
+            <!-- JAW LINE — creates the wedge silhouette -->
+            <path d="M 152,126 Q 176,138 200,126" fill="none" stroke="#2d4a16" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+            <!-- Belly patch (lighter on underside of jaw) -->
+            <path d="M 152,126 Q 176,140 200,126 Q 196,132 176,136 Q 156,132 152,126 Z" fill="rgba(180,220,100,0.07)"/>
+            <!-- FORKED TONGUE -->
             <g id="sn-tongue-g">
-              <path d="M168,105 L178,100 M168,106 L178,113" stroke="#3a6a2a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 200,124 L 216,114 M 208,118 L 218,128"
+                stroke="#cc2244" stroke-width="3" fill="none" stroke-linecap="round"/>
             </g>
           </g>
         </svg>
       </div>
 
-      <div id="sn-cone" class="clip" data-start="1.0" data-duration="8" data-track-index="4">
-        <svg id="sn-cone-svg" width="380" height="280" viewBox="0 0 380 280">
+      <!-- Heat detection cone from pit organs -->
+      <div id="sn-cone" class="clip" data-start="1.0" data-duration="8" data-track-index="5">
+        <svg id="sn-cone-svg" width="420" height="300" viewBox="0 0 420 300">
           <defs>
             <radialGradient id="cone-grad" cx="0%" cy="50%" r="100%">
-              <stop offset="0%" stop-color="#ff6600" stop-opacity="0.6"/>
-              <stop offset="60%" stop-color="#ff9900" stop-opacity="0.2"/>
-              <stop offset="100%" stop-color="#ff9900" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#ff6600" stop-opacity="0.65"/>
+              <stop offset="55%" stop-color="#ff9900" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#ffcc00" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <path d="M10,140 L370,20 L370,260 Z" fill="url(#cone-grad)"/>
-          <path d="M10,140 L370,20 L370,260 Z" fill="none" stroke="#ff6600" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="12,8"/>
+          <path d="M 8,150 L 410,30 L 410,270 Z" fill="url(#cone-grad)"/>
+          <path d="M 8,150 L 410,30" fill="none" stroke="#ff6600" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="12,8"/>
+          <path d="M 8,150 L 410,270" fill="none" stroke="#ff6600" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="12,8"/>
         </svg>
       </div>
 
-      <div id="sn-body" class="clip" data-start="2.5" data-duration="6.5" data-track-index="4">
+      <div id="sn-body" class="clip" data-start="2.5" data-duration="6.5" data-track-index="6">
         <p id="sn-body-p">Pit vipers evolved special organs<br>to detect <strong>infrared radiation.</strong><br>They hunt in total darkness.</p>
       </div>
 
-      <div id="sn-fact" class="clip" data-start="4.5" data-duration="4.5" data-track-index="5">
+      <div id="sn-fact" class="clip" data-start="4.5" data-duration="4.5" data-track-index="7">
         <div id="sn-fact-i">
-          <p>They sense heat as small as<br><strong>0.003°C difference</strong></p>
+          <p>They sense heat differences<br>as small as <strong>0.003°C</strong></p>
         </div>
       </div>
 
     </div>
+    <div id="sn-scanlines"></div>
   </div>
 
   <script>
   (function() {
-    gsap.set("#sn-head-g", { svgOrigin: "152 98" });
+    gsap.set("#sn-head-g", { svgOrigin: "160 135" });
 
     var tl = gsap.timeline({ paused: true });
 
-    /* ── camera: stalking push + slight tilt ── */
+    /* ── camera: stalking push + slight tilt (film POV) ── */
     tl.fromTo("#sn-cam",
       { scale: 1.0, rotation: 0 },
-      { scale: 1.07, rotation: 1.5, duration: 9, ease: "power1.in" },
+      { scale: 1.08, rotation: 1.5, duration: 9, ease: "power1.in" },
       0
     );
 
@@ -188,7 +288,7 @@
     );
     tl.fromTo("#sn-figure-svg",
       { autoAlpha: 0, scale: 0.5, y: 60 },
-      { autoAlpha: 1, scale: 1, y: 0, duration: 0.65, ease: "back.out(1.8)" },
+      { autoAlpha: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(1.8)" },
       0.5
     );
     tl.fromTo("#sn-cone-svg",
@@ -207,29 +307,29 @@
       4.5
     );
 
-    /* ── snake head scanning (sensing heat) ── */
-    tl.fromTo("#sn-head-g", { rotation: 0 }, { rotation: -8, duration: 0.8, ease: "sine.inOut" }, 0.6);
-    tl.fromTo("#sn-head-g", { rotation: -8, immediateRender: false }, { rotation: 10, duration: 1.5, ease: "sine.inOut" }, 1.4);
-    tl.fromTo("#sn-head-g", { rotation: 10, immediateRender: false }, { rotation: -7, duration: 1.5, ease: "sine.inOut" }, 2.9);
-    tl.fromTo("#sn-head-g", { rotation: -7, immediateRender: false }, { rotation: 9, duration: 1.5, ease: "sine.inOut" }, 4.4);
-    tl.fromTo("#sn-head-g", { rotation: 9, immediateRender: false }, { rotation: -5, duration: 1.5, ease: "sine.inOut" }, 5.9);
-    tl.fromTo("#sn-head-g", { rotation: -5, immediateRender: false }, { rotation: 4, duration: 1.5, ease: "sine.inOut" }, 7.4);
+    /* ── snake head scanning motion (sensing heat) ── */
+    tl.fromTo("#sn-head-g", { rotation: 0 }, { rotation: -10, duration: 0.9, ease: "sine.inOut" }, 0.6);
+    tl.fromTo("#sn-head-g", { rotation: -10, immediateRender: false }, { rotation: 12, duration: 1.6, ease: "sine.inOut" }, 1.5);
+    tl.fromTo("#sn-head-g", { rotation: 12, immediateRender: false }, { rotation: -8, duration: 1.6, ease: "sine.inOut" }, 3.1);
+    tl.fromTo("#sn-head-g", { rotation: -8, immediateRender: false }, { rotation: 10, duration: 1.6, ease: "sine.inOut" }, 4.7);
+    tl.fromTo("#sn-head-g", { rotation: 10, immediateRender: false }, { rotation: -6, duration: 1.6, ease: "sine.inOut" }, 6.3);
+    tl.fromTo("#sn-head-g", { rotation: -6, immediateRender: false }, { rotation: 5, duration: 1.4, ease: "sine.inOut" }, 7.9);
 
-    /* ── tongue flick bursts ── */
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 1.0);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 1.2);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 1.4);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 1.6);
+    /* ── tongue flick bursts (3 sets) ── */
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.07, ease: "none" }, 1.0);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.07, ease: "none" }, 1.2);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.07, ease: "none" }, 1.4);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.07, ease: "none" }, 1.65);
 
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 3.6);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 3.8);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 4.0);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 4.2);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.07, ease: "none" }, 3.8);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.07, ease: "none" }, 4.0);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.07, ease: "none" }, 4.2);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.07, ease: "none" }, 4.45);
 
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 6.5);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 6.7);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.08, ease: "none" }, 6.9);
-    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.08, ease: "none" }, 7.1);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.07, ease: "none" }, 6.6);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.07, ease: "none" }, 6.8);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 1, immediateRender: false }, { autoAlpha: 0, duration: 0.07, ease: "none" }, 7.0);
+    tl.fromTo("#sn-tongue-g", { autoAlpha: 0, immediateRender: false }, { autoAlpha: 1, duration: 0.07, ease: "none" }, 7.25);
 
     window.__timelines["snake"] = tl;
   })();

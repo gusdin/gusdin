@@ -3,162 +3,276 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #04020e;
+      background: #000000;
       overflow: hidden;
+    }
+    /* Thermal grid overlay — film POV aesthetic */
+    #root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,100,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,100,0.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      pointer-events: none;
+      z-index: 50;
     }
     #op-cam {
       position: absolute;
       inset: 0;
       transform-origin: 50% 50%;
     }
-    #op-vignette {
+    /* Jungle bg */
+    #op-jungle {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% 55%, transparent 25%, rgba(0,0,0,0.88) 100%);
-      z-index: 10;
-      pointer-events: none;
+      z-index: 1;
     }
-    #op-glow {
-      position: absolute;
-      width: 640px;
-      height: 640px;
-      left: 220px;
-      top: 740px;
-      z-index: 2;
-    }
-    #op-glow-i {
+    #op-jungle-i {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, rgba(74,48,128,0.42) 0%, transparent 70%);
+    }
+    /* Thermal aura behind figure */
+    #op-aura {
+      position: absolute;
+      width: 500px;
+      height: 700px;
+      left: 290px;
+      top: 460px;
+      z-index: 3;
+    }
+    #op-aura-i {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse, rgba(255,180,30,0.22) 0%, rgba(255,80,0,0.1) 40%, transparent 70%);
       border-radius: 50%;
     }
     #op-figure {
       position: absolute;
-      left: 440px;
-      bottom: 480px;
+      left: 365px;
+      top: 480px;
       z-index: 5;
     }
-    #op-text {
+    #op-title {
       position: absolute;
-      bottom: 220px;
+      top: 220px;
       left: 60px;
       right: 60px;
       text-align: center;
       z-index: 15;
     }
-    #op-line1 {
-      color: rgba(255,255,255,0.78);
-      font-size: 54px;
-      font-weight: 600;
+    #op-title span {
       font-family: 'Poppins', sans-serif;
-      line-height: 1.2;
-      display: block;
-    }
-    #op-line2 {
-      color: white;
       font-size: 76px;
       font-weight: 900;
-      font-family: 'Poppins', sans-serif;
+      color: white;
       text-transform: uppercase;
-      line-height: 1.0;
       display: block;
-      margin-top: 8px;
+      line-height: 1.0;
     }
-    #op-line2 span { color: #00e5ff; }
+    #op-title span em { color: #ffcc00; font-style: normal; }
+    #op-sub {
+      position: absolute;
+      bottom: 420px;
+      left: 80px;
+      right: 80px;
+      text-align: center;
+      z-index: 15;
+    }
+    #op-sub p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.4;
+      margin: 0;
+    }
+    #op-sub p span { color: #ffcc00; font-weight: 800; }
+    /* Scan line effect */
+    #op-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.055) 3px, rgba(0,0,0,0.055) 4px
+      );
+      pointer-events: none;
+      z-index: 48;
+    }
   </style>
 
   <div id="root" data-composition-id="opening" data-width="1080" data-height="1920">
     <div id="op-cam">
-      <div id="op-vignette"></div>
 
-      <div id="op-glow" class="clip" data-start="0" data-duration="5" data-track-index="2">
-        <div id="op-glow-i"></div>
+      <!-- Jungle background -->
+      <div id="op-jungle" class="clip" data-start="0" data-duration="5" data-track-index="1">
+        <div id="op-jungle-i">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+            <!-- Deep jungle bg tint -->
+            <rect width="1080" height="1920" fill="#030f03"/>
+            <!-- Left foliage -->
+            <path d="M -120,300 C 80,200 200,500 100,800 C 60,700 60,450 -120,300 Z" fill="#091a05" opacity="0.9"/>
+            <path d="M -150,600 C 50,500 180,750 60,1000 C 20,900 30,680 -150,600 Z" fill="#071503" opacity="0.85"/>
+            <path d="M -80,1100 C 100,980 220,1200 120,1500 C 70,1400 60,1150 -80,1100 Z" fill="#091a05" opacity="0.8"/>
+            <!-- Left stems -->
+            <line x1="-20" y1="1920" x2="80" y2="600" stroke="#081403" stroke-width="45" stroke-linecap="round" opacity="0.9"/>
+            <line x1="20" y1="1920" x2="150" y2="750" stroke="#061103" stroke-width="30" stroke-linecap="round" opacity="0.7"/>
+            <!-- Right foliage -->
+            <path d="M 1200,250 C 1000,350 880,600 980,900 C 1020,800 1020,550 1200,250 Z" fill="#091a05" opacity="0.9"/>
+            <path d="M 1220,700 C 1020,620 900,850 1000,1150 C 1040,1050 1040,780 1220,700 Z" fill="#071503" opacity="0.85"/>
+            <path d="M 1150,1200 C 980,1100 880,1350 970,1620 C 1010,1520 1000,1280 1150,1200 Z" fill="#091a05" opacity="0.8"/>
+            <!-- Right stems -->
+            <line x1="1100" y1="1920" x2="980" y2="550" stroke="#081403" stroke-width="50" stroke-linecap="round" opacity="0.9"/>
+            <line x1="1050" y1="1920" x2="920" y2="800" stroke="#061103" stroke-width="28" stroke-linecap="round" opacity="0.65"/>
+            <!-- Bottom foliage -->
+            <path d="M 0,1750 C 200,1680 400,1800 300,1920 L 0,1920 Z" fill="#071503" opacity="0.95"/>
+            <path d="M 780,1800 C 950,1720 1080,1820 1080,1920 L 780,1920 Z" fill="#071503" opacity="0.9"/>
+          </svg>
+        </div>
       </div>
 
-      <div id="op-figure" class="clip" data-start="0.2" data-duration="4.8" data-track-index="2">
-        <svg id="op-figure-svg" width="200" height="400" viewBox="0 0 160 320">
+      <!-- Thermal aura behind figure -->
+      <div id="op-aura" class="clip" data-start="0.5" data-duration="4.5" data-track-index="2">
+        <div id="op-aura-i"></div>
+      </div>
+
+      <!-- Human figure — better cartoon human shape, thermal colors -->
+      <div id="op-figure" class="clip" data-start="0.4" data-duration="4.6" data-track-index="3">
+        <svg id="op-svg" width="350" height="560" viewBox="0 0 160 320">
+          <defs>
+            <linearGradient id="op-tg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#ffffaa"/>
+              <stop offset="18%"  stop-color="#ffcc00"/>
+              <stop offset="38%"  stop-color="#ff6600"/>
+              <stop offset="62%"  stop-color="#cc2200"/>
+              <stop offset="82%"  stop-color="#6600cc"/>
+              <stop offset="100%" stop-color="#220055"/>
+            </linearGradient>
+          </defs>
+          <!-- HEAD -->
           <g id="op-head-g">
-            <circle cx="80" cy="34" r="30" fill="#4a3080"/>
+            <circle cx="80" cy="30" r="26" fill="url(#op-tg)"/>
           </g>
+          <!-- BODY — proper torso with visible shoulder width -->
           <g id="op-body-g">
-            <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="#4a3080"/>
+            <path d="M73,54 L87,54 C104,56 118,66 120,82 L120,185 C120,195 114,202 104,203 L56,203 C46,202 40,195 40,185 L40,82 C42,66 56,56 73,54 Z" fill="url(#op-tg)"/>
+            <!-- Neck connector -->
+            <rect x="72" y="52" width="16" height="6" rx="3" fill="url(#op-tg)"/>
           </g>
+          <!-- LEFT ARM — proper arm shape with elbow -->
           <g id="op-arm-l-g">
-            <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="#4a3080"/>
+            <path d="M43,82 C33,90 21,110 17,132 L13,170 C12,180 16,187 25,189 L36,190 C44,190 48,185 48,177 L52,140 L54,88 Z" fill="url(#op-tg)"/>
           </g>
+          <!-- RIGHT ARM -->
           <g id="op-arm-r-g">
-            <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="#4a3080"/>
+            <path d="M117,82 C127,90 139,110 143,132 L147,170 C148,180 144,187 135,189 L124,190 C116,190 112,185 112,177 L108,140 L106,88 Z" fill="url(#op-tg)"/>
           </g>
+          <!-- LEFT LEG — proper leg shape with foot -->
           <g id="op-leg-l-g">
-            <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="#4a3080"/>
+            <path d="M56,203 L52,255 L48,285 L44,312 C43,317 46,320 53,320 L67,320 C74,320 76,317 75,312 L72,285 L68,255 L64,203 Z" fill="url(#op-tg)"/>
           </g>
+          <!-- RIGHT LEG -->
           <g id="op-leg-r-g">
-            <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="#4a3080"/>
+            <path d="M104,203 L108,255 L112,285 L116,312 C117,317 114,320 107,320 L93,320 C86,320 84,317 85,312 L88,285 L92,255 L96,203 Z" fill="url(#op-tg)"/>
           </g>
         </svg>
       </div>
 
-      <div id="op-text" class="clip" data-start="0.6" data-duration="4.4" data-track-index="3">
-        <span id="op-line1">Every living thing</span>
-        <span id="op-line2"><span>radiates</span> heat.</span>
+      <!-- Title text -->
+      <div id="op-title" class="clip" data-start="0" data-duration="5" data-track-index="4">
+        <span id="op-t1">Every living</span>
+        <span id="op-t2">thing <em>radiates</em></span>
+        <span id="op-t3"><em>heat.</em></span>
       </div>
+
+      <!-- Sub body text -->
+      <div id="op-sub" class="clip" data-start="2.0" data-duration="3.0" data-track-index="5">
+        <p id="op-sub-p">Your body is a <span>beacon</span>.<br>Even in total darkness.</p>
+      </div>
+
     </div>
+    <!-- Scan lines overlay -->
+    <div id="op-scanlines"></div>
   </div>
 
   <script>
   (function() {
-    gsap.set("#op-arm-l-g", { svgOrigin: "47 96" });
-    gsap.set("#op-arm-r-g", { svgOrigin: "113 96" });
-    gsap.set("#op-body-g",  { svgOrigin: "80 145" });
-    gsap.set("#op-head-g",  { svgOrigin: "80 34" });
+    gsap.set("#op-arm-l-g", { svgOrigin: "43 82" });
+    gsap.set("#op-arm-r-g", { svgOrigin: "117 82" });
+    gsap.set("#op-body-g",  { svgOrigin: "80 128" });
+    gsap.set("#op-head-g",  { svgOrigin: "80 30" });
+    gsap.set("#op-leg-l-g", { svgOrigin: "60 203" });
+    gsap.set("#op-leg-r-g", { svgOrigin: "100 203" });
 
     var tl = gsap.timeline({ paused: true });
 
+    /* ── camera: film-style pull-back from close to medium shot ── */
     tl.fromTo("#op-cam",
-      { scale: 1.1, y: -25 },
-      { scale: 1, y: 0, duration: 5, ease: "power2.out" },
+      { scale: 1.2, y: -50 },
+      { scale: 1.0, y: 0, duration: 5, ease: "power2.out" },
       0
     );
-    tl.fromTo("#op-glow-i",
+
+    /* ── Entrance animations ── */
+    tl.fromTo("#op-aura-i",
       { autoAlpha: 0, scale: 0.3 },
-      { autoAlpha: 1, scale: 1, duration: 1.4, ease: "power2.out" },
-      0
+      { autoAlpha: 1, scale: 1, duration: 1.2, ease: "power2.out" },
+      0.4
     );
-    tl.fromTo("#op-figure-svg",
-      { autoAlpha: 0, scale: 0.6, y: 80 },
-      { autoAlpha: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(2.2)" },
-      0.2
+    tl.fromTo("#op-svg",
+      { autoAlpha: 0, y: 80, scale: 0.7 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: "back.out(1.8)" },
+      0.4
     );
-    tl.fromTo("#op-line1",
+    tl.fromTo("#op-t1",
+      { autoAlpha: 0, y: -50, scale: 0.9 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" },
+      0.1
+    );
+    tl.fromTo("#op-t2",
+      { autoAlpha: 0, y: -40, scale: 0.9 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" },
+      0.25
+    );
+    tl.fromTo("#op-t3",
+      { autoAlpha: 0, y: -35, scale: 0.9 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)" },
+      0.4
+    );
+    tl.fromTo("#op-sub-p",
       { autoAlpha: 0, y: 50 },
-      { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" },
-      0.6
-    );
-    tl.fromTo("#op-line2",
-      { autoAlpha: 0, y: 60, scale: 0.85 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "back.out(2)" },
-      1.0
+      { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      2.0
     );
 
-    /* ── idle breathing ── */
-    tl.fromTo("#op-body-g", { scaleY: 1 }, { scaleY: 1.025, duration: 1.2, ease: "sine.inOut" }, 0.9);
-    tl.fromTo("#op-body-g", { scaleY: 1.025, immediateRender: false }, { scaleY: 1, duration: 1.2, ease: "sine.inOut" }, 2.1);
-    tl.fromTo("#op-body-g", { scaleY: 1, immediateRender: false }, { scaleY: 1.025, duration: 1.2, ease: "sine.inOut" }, 3.3);
-    tl.fromTo("#op-body-g", { scaleY: 1.025, immediateRender: false }, { scaleY: 1, duration: 1.0, ease: "sine.inOut" }, 4.5);
+    /* ── Idle breathing (body) ── */
+    tl.fromTo("#op-body-g", { scaleY: 1 },            { scaleY: 1.025, duration: 1.1, ease: "sine.inOut" }, 0.9);
+    tl.fromTo("#op-body-g", { scaleY: 1.025, immediateRender: false }, { scaleY: 1, duration: 1.1, ease: "sine.inOut" }, 2.0);
+    tl.fromTo("#op-body-g", { scaleY: 1, immediateRender: false },     { scaleY: 1.025, duration: 1.1, ease: "sine.inOut" }, 3.1);
+    tl.fromTo("#op-body-g", { scaleY: 1.025, immediateRender: false }, { scaleY: 1, duration: 1.1, ease: "sine.inOut" }, 4.2);
 
-    /* ── head bob ── */
-    tl.fromTo("#op-head-g", { y: 0 }, { y: -5, duration: 1.3, ease: "sine.inOut" }, 0.9);
-    tl.fromTo("#op-head-g", { y: -5, immediateRender: false }, { y: 0, duration: 1.3, ease: "sine.inOut" }, 2.2);
-    tl.fromTo("#op-head-g", { y: 0, immediateRender: false }, { y: -5, duration: 1.3, ease: "sine.inOut" }, 3.5);
+    /* ── Head bob ── */
+    tl.fromTo("#op-head-g", { y: 0 },             { y: -6, duration: 1.3, ease: "sine.inOut" }, 1.0);
+    tl.fromTo("#op-head-g", { y: -6, immediateRender: false }, { y: 0, duration: 1.3, ease: "sine.inOut" }, 2.3);
+    tl.fromTo("#op-head-g", { y: 0, immediateRender: false },  { y: -5, duration: 1.3, ease: "sine.inOut" }, 3.6);
 
-    /* ── arm sway (opposing cycles) ── */
+    /* ── Arm idle sway (opposing) ── */
     tl.fromTo("#op-arm-l-g", { rotation: 0 }, { rotation: -9, duration: 1.4, ease: "sine.inOut" }, 0.9);
     tl.fromTo("#op-arm-l-g", { rotation: -9, immediateRender: false }, { rotation: 7, duration: 1.4, ease: "sine.inOut" }, 2.3);
-    tl.fromTo("#op-arm-l-g", { rotation: 7, immediateRender: false }, { rotation: -6, duration: 1.2, ease: "sine.inOut" }, 3.7);
-
+    tl.fromTo("#op-arm-l-g", { rotation: 7, immediateRender: false },  { rotation: -7, duration: 1.4, ease: "sine.inOut" }, 3.7);
     tl.fromTo("#op-arm-r-g", { rotation: 0 }, { rotation: 9, duration: 1.4, ease: "sine.inOut" }, 0.9);
-    tl.fromTo("#op-arm-r-g", { rotation: 9, immediateRender: false }, { rotation: -7, duration: 1.4, ease: "sine.inOut" }, 2.3);
-    tl.fromTo("#op-arm-r-g", { rotation: -7, immediateRender: false }, { rotation: 6, duration: 1.2, ease: "sine.inOut" }, 3.7);
+    tl.fromTo("#op-arm-r-g", { rotation: 9, immediateRender: false },  { rotation: -7, duration: 1.4, ease: "sine.inOut" }, 2.3);
+    tl.fromTo("#op-arm-r-g", { rotation: -7, immediateRender: false }, { rotation: 7, duration: 1.4, ease: "sine.inOut" }, 3.7);
+
+    /* ── Legs slight sway ── */
+    tl.fromTo("#op-leg-l-g", { rotation: 0 }, { rotation: -4, duration: 1.4, ease: "sine.inOut" }, 1.0);
+    tl.fromTo("#op-leg-l-g", { rotation: -4, immediateRender: false }, { rotation: 3, duration: 1.4, ease: "sine.inOut" }, 2.4);
+    tl.fromTo("#op-leg-l-g", { rotation: 3, immediateRender: false },  { rotation: -3, duration: 1.4, ease: "sine.inOut" }, 3.8);
+    tl.fromTo("#op-leg-r-g", { rotation: 0 }, { rotation: 4, duration: 1.4, ease: "sine.inOut" }, 1.0);
+    tl.fromTo("#op-leg-r-g", { rotation: 4, immediateRender: false },  { rotation: -3, duration: 1.4, ease: "sine.inOut" }, 2.4);
+    tl.fromTo("#op-leg-r-g", { rotation: -3, immediateRender: false }, { rotation: 3, duration: 1.4, ease: "sine.inOut" }, 3.8);
 
     window.__timelines["opening"] = tl;
   })();

@@ -3,13 +3,31 @@
     #root {
       position: absolute;
       inset: 0;
-      background: #080010;
+      background: #060208;
       overflow: hidden;
+    }
+    /* Thermal grid overlay */
+    #root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,100,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,100,0.02) 1px, transparent 1px);
+      background-size: 54px 54px;
+      pointer-events: none;
+      z-index: 50;
     }
     #pt-cam {
       position: absolute;
       inset: 0;
       transform-origin: 50% 50%;
+    }
+    /* Dark jungle bg */
+    #pt-jungle {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
     #pt-aura {
       position: absolute;
@@ -147,12 +165,50 @@
       color: #ffdc50;
       display: block;
     }
+    /* Scan line effect */
+    #pt-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.055) 3px, rgba(0,0,0,0.055) 4px
+      );
+      pointer-events: none;
+      z-index: 48;
+    }
   </style>
 
   <div id="root" data-composition-id="plot-twist" data-width="1080" data-height="1920">
     <div id="pt-cam">
 
-      <div id="pt-aura" class="clip" data-start="0" data-duration="12" data-track-index="1">
+      <!-- Jungle atmosphere background -->
+      <div id="pt-jungle" class="clip" data-start="0" data-duration="12" data-track-index="1">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+          <rect width="1080" height="1920" fill="#060208"/>
+          <!-- Left deep jungle -->
+          <path d="M -140,0 C 60,-60 200,200 120,500 C 80,400 60,200 -140,0 Z" fill="#0a0310" opacity="0.95"/>
+          <path d="M -100,420 C 80,320 220,560 100,860 C 60,760 50,540 -100,420 Z" fill="#080215" opacity="0.9"/>
+          <path d="M -80,880 C 100,780 240,1020 110,1320 C 70,1220 60,1000 -80,880 Z" fill="#0a0310" opacity="0.85"/>
+          <path d="M -120,1360 C 60,1260 180,1480 90,1760 C 50,1680 30,1460 -120,1360 Z" fill="#080215" opacity="0.9"/>
+          <!-- Left stems -->
+          <line x1="-10" y1="1920" x2="90" y2="300" stroke="#0c0318" stroke-width="50" stroke-linecap="round" opacity="0.9"/>
+          <line x1="40" y1="1920" x2="160" y2="560" stroke="#080214" stroke-width="28" stroke-linecap="round" opacity="0.65"/>
+          <!-- Right jungle -->
+          <path d="M 1220,0 C 1020,100 880,340 980,640 C 1020,540 1040,320 1220,0 Z" fill="#0a0310" opacity="0.95"/>
+          <path d="M 1180,500 C 1000,400 880,660 980,960 C 1020,860 1040,640 1180,500 Z" fill="#080215" opacity="0.9"/>
+          <path d="M 1160,980 C 980,880 880,1120 980,1420 C 1020,1320 1030,1080 1160,980 Z" fill="#0a0310" opacity="0.85"/>
+          <path d="M 1140,1420 C 980,1320 900,1560 980,1840 C 1020,1760 1020,1520 1140,1420 Z" fill="#080215" opacity="0.9"/>
+          <!-- Right stems -->
+          <line x1="1090" y1="1920" x2="980" y2="280" stroke="#0c0318" stroke-width="54" stroke-linecap="round" opacity="0.9"/>
+          <line x1="1040" y1="1920" x2="920" y2="600" stroke="#080214" stroke-width="26" stroke-linecap="round" opacity="0.6"/>
+          <!-- Bottom corners -->
+          <path d="M 0,1780 C 200,1700 380,1820 280,1920 L 0,1920 Z" fill="#0a0310" opacity="0.95"/>
+          <path d="M 800,1820 C 960,1740 1080,1860 1080,1920 L 800,1920 Z" fill="#0a0310" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <div id="pt-aura" class="clip" data-start="0" data-duration="12" data-track-index="2">
         <div id="pt-aura-i"></div>
       </div>
 
@@ -182,34 +238,43 @@
         <span class="pt-title-line" id="pt-line2">the <em>light.</em></span>
       </div>
 
+      <!-- Figure — thermal, improved human shape -->
       <div id="pt-figure" class="clip" data-start="0.5" data-duration="11.5" data-track-index="4">
         <svg id="pt-figure-svg" width="300" height="600" viewBox="0 0 160 320">
           <defs>
             <linearGradient id="pt-tg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffcc"/>
-              <stop offset="25%" stop-color="#ffcc00"/>
-              <stop offset="55%" stop-color="#ff4400"/>
-              <stop offset="80%" stop-color="#6600cc"/>
-              <stop offset="100%" stop-color="#220044"/>
+              <stop offset="0%"   stop-color="#ffffaa"/>
+              <stop offset="18%"  stop-color="#ffcc00"/>
+              <stop offset="38%"  stop-color="#ff6600"/>
+              <stop offset="62%"  stop-color="#cc2200"/>
+              <stop offset="82%"  stop-color="#6600cc"/>
+              <stop offset="100%" stop-color="#220055"/>
             </linearGradient>
           </defs>
+          <!-- HEAD -->
           <g id="pt-head-g">
-            <circle cx="80" cy="34" r="30" fill="url(#pt-tg)"/>
+            <circle cx="80" cy="30" r="26" fill="url(#pt-tg)"/>
           </g>
+          <!-- BODY — proper torso with shoulder width -->
           <g id="pt-body-g">
-            <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="url(#pt-tg)"/>
+            <path d="M73,54 L87,54 C104,56 118,66 120,82 L120,185 C120,195 114,202 104,203 L56,203 C46,202 40,195 40,185 L40,82 C42,66 56,56 73,54 Z" fill="url(#pt-tg)"/>
+            <rect x="72" y="52" width="16" height="6" rx="3" fill="url(#pt-tg)"/>
           </g>
+          <!-- LEFT ARM -->
           <g id="pt-arm-l-g">
-            <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="url(#pt-tg)"/>
+            <path d="M43,82 C33,90 21,110 17,132 L13,170 C12,180 16,187 25,189 L36,190 C44,190 48,185 48,177 L52,140 L54,88 Z" fill="url(#pt-tg)"/>
           </g>
+          <!-- RIGHT ARM -->
           <g id="pt-arm-r-g">
-            <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="url(#pt-tg)"/>
+            <path d="M117,82 C127,90 139,110 143,132 L147,170 C148,180 144,187 135,189 L124,190 C116,190 112,185 112,177 L108,140 L106,88 Z" fill="url(#pt-tg)"/>
           </g>
+          <!-- LEFT LEG -->
           <g id="pt-leg-l-g">
-            <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="url(#pt-tg)"/>
+            <path d="M56,203 L52,255 L48,285 L44,312 C43,317 46,320 53,320 L67,320 C74,320 76,317 75,312 L72,285 L68,255 L64,203 Z" fill="url(#pt-tg)"/>
           </g>
+          <!-- RIGHT LEG -->
           <g id="pt-leg-r-g">
-            <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="url(#pt-tg)"/>
+            <path d="M104,203 L108,255 L112,285 L116,312 C117,317 114,320 107,320 L93,320 C86,320 84,317 85,312 L88,285 L92,255 L96,203 Z" fill="url(#pt-tg)"/>
           </g>
         </svg>
       </div>
@@ -234,16 +299,18 @@
       </div>
 
     </div>
+    <!-- Scan lines overlay -->
+    <div id="pt-scanlines"></div>
   </div>
 
   <script>
   (function() {
-    gsap.set("#pt-arm-l-g", { svgOrigin: "47 96" });
-    gsap.set("#pt-arm-r-g", { svgOrigin: "113 96" });
-    gsap.set("#pt-body-g",  { svgOrigin: "80 145" });
-    gsap.set("#pt-head-g",  { svgOrigin: "80 34" });
-    gsap.set("#pt-leg-l-g", { svgOrigin: "70 226" });
-    gsap.set("#pt-leg-r-g", { svgOrigin: "90 226" });
+    gsap.set("#pt-arm-l-g", { svgOrigin: "43 82" });
+    gsap.set("#pt-arm-r-g", { svgOrigin: "117 82" });
+    gsap.set("#pt-body-g",  { svgOrigin: "80 128" });
+    gsap.set("#pt-head-g",  { svgOrigin: "80 30" });
+    gsap.set("#pt-leg-l-g", { svgOrigin: "60 203" });
+    gsap.set("#pt-leg-r-g", { svgOrigin: "100 203" });
 
     var tl = gsap.timeline({ paused: true });
 
@@ -333,6 +400,13 @@
 
     /* ── head: slight lift upward ── */
     tl.fromTo("#pt-head-g", { y: 0 }, { y: -6, duration: 1.0, ease: "power2.out" }, 1.5);
+
+    /* ── rays slow spin ── */
+    tl.fromTo("#pt-rays-svg",
+      { rotation: 0, transformOrigin: "300px 300px" },
+      { rotation: 20, duration: 12, ease: "none" },
+      0
+    );
 
     /* ── breathing ── */
     tl.fromTo("#pt-body-g", { scaleY: 1 }, { scaleY: 1.025, duration: 1.2, ease: "sine.inOut" }, 1.0);

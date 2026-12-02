@@ -6,10 +6,28 @@
       background: #000000;
       overflow: hidden;
     }
+    /* Thermal grid overlay — subtle */
+    #root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,100,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,100,0.015) 1px, transparent 1px);
+      background-size: 54px 54px;
+      pointer-events: none;
+      z-index: 50;
+    }
     #el-cam {
       position: absolute;
       inset: 0;
       transform-origin: 50% 50%;
+    }
+    /* Jungle atmosphere — dark, faded */
+    #el-jungle {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
     }
     #el-fade-in {
       position: absolute;
@@ -59,28 +77,6 @@
       margin: 0;
     }
     #el-quote p span { color: #c084fc; }
-    #el-follow {
-      position: absolute;
-      bottom: 420px;
-      left: 60px;
-      right: 60px;
-      text-align: center;
-      z-index: 15;
-    }
-    #el-follow p {
-      font-family: 'Poppins', sans-serif;
-      font-size: 40px;
-      font-weight: 700;
-      color: rgba(255,255,255,0.75);
-      margin: 0 0 12px 0;
-    }
-    #el-follow strong {
-      font-family: 'Poppins', sans-serif;
-      font-size: 52px;
-      font-weight: 900;
-      color: white;
-      display: block;
-    }
     #el-fade-out {
       position: absolute;
       inset: 0;
@@ -92,42 +88,91 @@
       inset: 0;
       background: #000000;
     }
+    /* Scan line effect */
+    #el-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.055) 3px, rgba(0,0,0,0.055) 4px
+      );
+      pointer-events: none;
+      z-index: 48;
+    }
   </style>
 
   <div id="root" data-composition-id="end-loop" data-width="1080" data-height="1920">
 
     <div id="el-cam">
+
+      <!-- Jungle atmosphere — very dark, like watching through thermal dark mode -->
+      <div id="el-jungle" class="clip" data-start="0" data-duration="6" data-track-index="1">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+          <rect width="1080" height="1920" fill="#000000"/>
+          <!-- Very dark left foliage — barely visible silhouettes -->
+          <path d="M -120,100 C 50,0 160,220 80,460 C 50,380 40,220 -120,100 Z" fill="#050a04" opacity="0.8"/>
+          <path d="M -100,520 C 70,420 190,660 70,940 C 40,860 30,640 -100,520 Z" fill="#030703" opacity="0.75"/>
+          <path d="M -80,1000 C 100,900 220,1140 100,1420 C 60,1340 50,1100 -80,1000 Z" fill="#050a04" opacity="0.7"/>
+          <path d="M -100,1480 C 70,1380 170,1600 80,1860 C 50,1800 30,1580 -100,1480 Z" fill="#030703" opacity="0.8"/>
+          <!-- Left stem -->
+          <line x1="10" y1="1920" x2="100" y2="420" stroke="#060c05" stroke-width="38" stroke-linecap="round" opacity="0.75"/>
+          <line x1="40" y1="1920" x2="150" y2="680" stroke="#040903" stroke-width="20" stroke-linecap="round" opacity="0.6"/>
+          <!-- Right foliage -->
+          <path d="M 1200,120 C 1040,220 920,460 1000,700 C 1040,620 1050,400 1200,120 Z" fill="#050a04" opacity="0.8"/>
+          <path d="M 1180,600 C 1020,500 900,760 980,1040 C 1020,960 1030,740 1180,600 Z" fill="#030703" opacity="0.75"/>
+          <path d="M 1160,1080 C 1000,980 900,1220 980,1500 C 1020,1420 1020,1180 1160,1080 Z" fill="#050a04" opacity="0.7"/>
+          <path d="M 1140,1520 C 980,1420 900,1660 980,1900 L 1140,1900 Z" fill="#030703" opacity="0.8"/>
+          <!-- Right stem -->
+          <line x1="1070" y1="1920" x2="970" y2="380" stroke="#060c05" stroke-width="42" stroke-linecap="round" opacity="0.75"/>
+          <line x1="1040" y1="1920" x2="930" y2="720" stroke="#040903" stroke-width="18" stroke-linecap="round" opacity="0.55"/>
+          <!-- Bottom corners -->
+          <path d="M 0,1800 C 180,1720 340,1840 240,1920 L 0,1920 Z" fill="#050a04" opacity="0.85"/>
+          <path d="M 840,1840 C 980,1760 1080,1880 1080,1920 L 840,1920 Z" fill="#050a04" opacity="0.8"/>
+        </svg>
+      </div>
+
       <div id="el-glow" class="clip" data-start="0.5" data-duration="5.5" data-track-index="2">
         <div id="el-glow-i"></div>
       </div>
 
+      <!-- Ghost thermal figure — improved human shape, semi-transparent -->
       <div id="el-figure" class="clip" data-start="0.4" data-duration="5.6" data-track-index="3">
         <svg id="el-figure-svg" width="300" height="600" viewBox="0 0 160 320" fill-opacity="0.45">
           <defs>
             <linearGradient id="el-tg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffcc"/>
-              <stop offset="40%" stop-color="#ff8800"/>
-              <stop offset="80%" stop-color="#6600cc"/>
-              <stop offset="100%" stop-color="#220044"/>
+              <stop offset="0%"   stop-color="#ffffcc"/>
+              <stop offset="18%"  stop-color="#ffcc00"/>
+              <stop offset="38%"  stop-color="#ff6600"/>
+              <stop offset="62%"  stop-color="#cc2200"/>
+              <stop offset="82%"  stop-color="#6600cc"/>
+              <stop offset="100%" stop-color="#220055"/>
             </linearGradient>
           </defs>
+          <!-- HEAD -->
           <g id="el-head-g">
-            <circle cx="80" cy="34" r="30" fill="url(#el-tg)"/>
+            <circle cx="80" cy="30" r="26" fill="url(#el-tg)"/>
           </g>
+          <!-- BODY — proper torso with shoulder width -->
           <g id="el-body-g">
-            <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="url(#el-tg)"/>
+            <path d="M73,54 L87,54 C104,56 118,66 120,82 L120,185 C120,195 114,202 104,203 L56,203 C46,202 40,195 40,185 L40,82 C42,66 56,56 73,54 Z" fill="url(#el-tg)"/>
+            <rect x="72" y="52" width="16" height="6" rx="3" fill="url(#el-tg)" fill-opacity="0.45"/>
           </g>
+          <!-- LEFT ARM -->
           <g id="el-arm-l-g">
-            <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="url(#el-tg)"/>
+            <path d="M43,82 C33,90 21,110 17,132 L13,170 C12,180 16,187 25,189 L36,190 C44,190 48,185 48,177 L52,140 L54,88 Z" fill="url(#el-tg)"/>
           </g>
+          <!-- RIGHT ARM -->
           <g id="el-arm-r-g">
-            <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="url(#el-tg)"/>
+            <path d="M117,82 C127,90 139,110 143,132 L147,170 C148,180 144,187 135,189 L124,190 C116,190 112,185 112,177 L108,140 L106,88 Z" fill="url(#el-tg)"/>
           </g>
+          <!-- LEFT LEG -->
           <g id="el-leg-l-g">
-            <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="url(#el-tg)"/>
+            <path d="M56,203 L52,255 L48,285 L44,312 C43,317 46,320 53,320 L67,320 C74,320 76,317 75,312 L72,285 L68,255 L64,203 Z" fill="url(#el-tg)"/>
           </g>
+          <!-- RIGHT LEG -->
           <g id="el-leg-r-g">
-            <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="url(#el-tg)"/>
+            <path d="M104,203 L108,255 L112,285 L116,312 C117,317 114,320 107,320 L93,320 C86,320 84,317 85,312 L88,285 L92,255 L96,203 Z" fill="url(#el-tg)"/>
           </g>
         </svg>
       </div>
@@ -136,10 +181,6 @@
         <p id="el-quote-p">"You are <span>never</span> truly invisible.<br>You are always<br><span>radiating.</span>"</p>
       </div>
 
-      <div id="el-follow" class="clip" data-start="3.0" data-duration="3.0" data-track-index="5">
-        <p id="el-follow-p">Follow for more science like this</p>
-        <strong id="el-follow-strong">New drops every week</strong>
-      </div>
     </div>
 
     <div id="el-fade-in" class="clip" data-start="0" data-duration="6" data-track-index="10">
@@ -148,15 +189,16 @@
     <div id="el-fade-out" class="clip" data-start="0" data-duration="6" data-track-index="10">
       <div id="el-fade-out-i"></div>
     </div>
-
+    <!-- Scan lines overlay -->
+    <div id="el-scanlines"></div>
   </div>
 
   <script>
   (function() {
-    gsap.set("#el-arm-l-g", { svgOrigin: "47 96" });
-    gsap.set("#el-arm-r-g", { svgOrigin: "113 96" });
-    gsap.set("#el-body-g",  { svgOrigin: "80 145" });
-    gsap.set("#el-head-g",  { svgOrigin: "80 34" });
+    gsap.set("#el-arm-l-g", { svgOrigin: "43 82" });
+    gsap.set("#el-arm-r-g", { svgOrigin: "117 82" });
+    gsap.set("#el-body-g",  { svgOrigin: "80 128" });
+    gsap.set("#el-head-g",  { svgOrigin: "80 30" });
 
     var tl = gsap.timeline({ paused: true });
 
@@ -186,16 +228,6 @@
       { autoAlpha: 0, y: 40 },
       { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" },
       0.6
-    );
-    tl.fromTo("#el-follow-p",
-      { autoAlpha: 0, y: 30 },
-      { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" },
-      3.0
-    );
-    tl.fromTo("#el-follow-strong",
-      { autoAlpha: 0, y: 20 },
-      { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
-      3.3
     );
     tl.fromTo("#el-fade-out-i",
       { autoAlpha: 0 },

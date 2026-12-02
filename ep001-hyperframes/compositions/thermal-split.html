@@ -11,10 +11,17 @@
       inset: 0;
       transform-origin: 50% 50%;
     }
+    /* Jungle bg behind both panels */
+    #ts-jungle {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
     #ts-panel-left {
       position: absolute;
       left: 0; top: 0; bottom: 0;
       width: 50%;
+      z-index: 2;
     }
     #ts-panel-left-i {
       position: absolute;
@@ -25,11 +32,17 @@
       position: absolute;
       right: 0; top: 0; bottom: 0;
       width: 50%;
+      z-index: 2;
     }
     #ts-panel-right-i {
       position: absolute;
       inset: 0;
-      background: #0d0a04;
+      /* Thermal camera: dark base + subtle green grid */
+      background-image:
+        linear-gradient(rgba(0,255,100,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,100,0.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      background-color: #0d0a04;
     }
     #ts-divider {
       position: absolute;
@@ -93,10 +106,40 @@
       margin: 0;
     }
     #ts-caption p span { color: #ff9500; }
+    /* Scan lines on thermal (right) panel only */
+    #ts-scanlines-r {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.055) 3px, rgba(0,0,0,0.055) 4px
+      );
+      pointer-events: none;
+      z-index: 48;
+    }
   </style>
 
   <div id="root" data-composition-id="thermal-split" data-width="1080" data-height="1920">
     <div id="ts-cam">
+
+      <!-- Jungle atmosphere — only visible at frame edges -->
+      <div id="ts-jungle" class="clip" data-start="0" data-duration="7" data-track-index="0">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+          <rect width="1080" height="1920" fill="#080808"/>
+          <!-- Left edge foliage -->
+          <path d="M -100,200 C 60,100 160,320 80,560 C 50,480 40,300 -100,200 Z" fill="#060a04" opacity="0.9"/>
+          <path d="M -80,700 C 80,600 180,840 80,1120 C 40,1040 30,800 -80,700 Z" fill="#040803" opacity="0.85"/>
+          <line x1="-10" y1="1920" x2="80" y2="500" stroke="#070c04" stroke-width="36" stroke-linecap="round" opacity="0.8"/>
+          <!-- Right edge foliage -->
+          <path d="M 1180,180 C 1020,280 920,500 1000,740 C 1040,660 1050,440 1180,180 Z" fill="#060a04" opacity="0.9"/>
+          <path d="M 1160,720 C 1000,620 900,860 1000,1140 C 1040,1060 1040,820 1160,720 Z" fill="#040803" opacity="0.85"/>
+          <line x1="1090" y1="1920" x2="990" y2="460" stroke="#070c04" stroke-width="40" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+      </div>
 
       <div id="ts-panel-left" class="clip" data-start="0" data-duration="7" data-track-index="1">
         <div id="ts-panel-left-i"></div>
@@ -115,56 +158,62 @@
         <span id="ts-label-right-s">Thermal cam</span>
       </div>
 
+      <!-- Dark figure (normal eye view) — improved human shape -->
       <div id="ts-figure-dark" class="clip" data-start="0.8" data-duration="6.2" data-track-index="2">
         <svg id="ts-dark-svg" width="180" height="360" viewBox="0 0 160 320">
           <g id="ts-d-head-g">
-            <circle cx="80" cy="34" r="30" fill="#2a2a3a"/>
+            <circle cx="80" cy="30" r="26" fill="#2a2a3a"/>
           </g>
           <g id="ts-d-body-g">
-            <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="#2a2a3a"/>
+            <path d="M73,54 L87,54 C104,56 118,66 120,82 L120,185 C120,195 114,202 104,203 L56,203 C46,202 40,195 40,185 L40,82 C42,66 56,56 73,54 Z" fill="#2a2a3a"/>
+            <rect x="72" y="52" width="16" height="6" rx="3" fill="#2a2a3a"/>
           </g>
           <g id="ts-d-arm-l-g">
-            <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="#2a2a3a"/>
+            <path d="M43,82 C33,90 21,110 17,132 L13,170 C12,180 16,187 25,189 L36,190 C44,190 48,185 48,177 L52,140 L54,88 Z" fill="#2a2a3a"/>
           </g>
           <g id="ts-d-arm-r-g">
-            <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="#2a2a3a"/>
+            <path d="M117,82 C127,90 139,110 143,132 L147,170 C148,180 144,187 135,189 L124,190 C116,190 112,185 112,177 L108,140 L106,88 Z" fill="#2a2a3a"/>
           </g>
           <g id="ts-d-leg-l-g">
-            <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="#2a2a3a"/>
+            <path d="M56,203 L52,255 L48,285 L44,312 C43,317 46,320 53,320 L67,320 C74,320 76,317 75,312 L72,285 L68,255 L64,203 Z" fill="#2a2a3a"/>
           </g>
           <g id="ts-d-leg-r-g">
-            <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="#2a2a3a"/>
+            <path d="M104,203 L108,255 L112,285 L116,312 C117,317 114,320 107,320 L93,320 C86,320 84,317 85,312 L88,285 L92,255 L96,203 Z" fill="#2a2a3a"/>
           </g>
         </svg>
       </div>
 
+      <!-- Thermal figure (thermal camera view) — improved human shape with thermal gradient -->
       <div id="ts-figure-thermal" class="clip" data-start="1.2" data-duration="5.8" data-track-index="3">
         <svg id="ts-thermal-svg" width="180" height="360" viewBox="0 0 160 320">
           <defs>
             <linearGradient id="ts-tg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffcc"/>
-              <stop offset="30%" stop-color="#ff8800"/>
-              <stop offset="70%" stop-color="#cc2200"/>
-              <stop offset="100%" stop-color="#440066"/>
+              <stop offset="0%"   stop-color="#ffffaa"/>
+              <stop offset="18%"  stop-color="#ffcc00"/>
+              <stop offset="38%"  stop-color="#ff6600"/>
+              <stop offset="62%"  stop-color="#cc2200"/>
+              <stop offset="82%"  stop-color="#6600cc"/>
+              <stop offset="100%" stop-color="#220055"/>
             </linearGradient>
           </defs>
           <g id="ts-t-head-g">
-            <circle cx="80" cy="34" r="30" fill="url(#ts-tg)"/>
+            <circle cx="80" cy="30" r="26" fill="url(#ts-tg)"/>
           </g>
           <g id="ts-t-body-g">
-            <path d="M70,62 L70,68 C52,72 38,86 38,105 L38,205 C38,218 46,226 59,227 L101,227 C114,226 122,218 122,205 L122,105 C122,86 108,72 90,68 L90,62 Z" fill="url(#ts-tg)"/>
+            <path d="M73,54 L87,54 C104,56 118,66 120,82 L120,185 C120,195 114,202 104,203 L56,203 C46,202 40,195 40,185 L40,82 C42,66 56,56 73,54 Z" fill="url(#ts-tg)"/>
+            <rect x="72" y="52" width="16" height="6" rx="3" fill="url(#ts-tg)"/>
           </g>
           <g id="ts-t-arm-l-g">
-            <path d="M42,96 C30,100 18,118 13,142 L9,180 C8,190 12,198 23,200 L32,201 C43,201 48,194 47,184 L50,148 L52,102 Z" fill="url(#ts-tg)"/>
+            <path d="M43,82 C33,90 21,110 17,132 L13,170 C12,180 16,187 25,189 L36,190 C44,190 48,185 48,177 L52,140 L54,88 Z" fill="url(#ts-tg)"/>
           </g>
           <g id="ts-t-arm-r-g">
-            <path d="M118,96 C130,100 142,118 147,142 L151,180 C152,190 148,198 137,200 L128,201 C117,201 112,194 113,184 L110,148 L108,102 Z" fill="url(#ts-tg)"/>
+            <path d="M117,82 C127,90 139,110 143,132 L147,170 C148,180 144,187 135,189 L124,190 C116,190 112,185 112,177 L108,140 L106,88 Z" fill="url(#ts-tg)"/>
           </g>
           <g id="ts-t-leg-l-g">
-            <path d="M59,226 L53,275 L49,304 C47,315 51,319 61,319 L73,319 C83,319 86,312 85,302 L82,226 Z" fill="url(#ts-tg)"/>
+            <path d="M56,203 L52,255 L48,285 L44,312 C43,317 46,320 53,320 L67,320 C74,320 76,317 75,312 L72,285 L68,255 L64,203 Z" fill="url(#ts-tg)"/>
           </g>
           <g id="ts-t-leg-r-g">
-            <path d="M101,226 L107,275 L111,304 C113,315 109,319 99,319 L87,319 C77,319 74,312 75,302 L78,226 Z" fill="url(#ts-tg)"/>
+            <path d="M104,203 L108,255 L112,285 L116,312 C117,317 114,320 107,320 L93,320 C86,320 84,317 85,312 L88,285 L92,255 L96,203 Z" fill="url(#ts-tg)"/>
           </g>
         </svg>
       </div>
@@ -174,18 +223,24 @@
       </div>
 
     </div>
+    <!-- Scan lines on thermal side only -->
+    <div id="ts-scanlines-r"></div>
   </div>
 
   <script>
   (function() {
-    gsap.set("#ts-d-arm-l-g", { svgOrigin: "47 96" });
-    gsap.set("#ts-d-arm-r-g", { svgOrigin: "113 96" });
-    gsap.set("#ts-d-body-g",  { svgOrigin: "80 145" });
-    gsap.set("#ts-d-head-g",  { svgOrigin: "80 34" });
-    gsap.set("#ts-t-arm-l-g", { svgOrigin: "47 96" });
-    gsap.set("#ts-t-arm-r-g", { svgOrigin: "113 96" });
-    gsap.set("#ts-t-body-g",  { svgOrigin: "80 145" });
-    gsap.set("#ts-t-head-g",  { svgOrigin: "80 34" });
+    gsap.set("#ts-d-arm-l-g", { svgOrigin: "43 82" });
+    gsap.set("#ts-d-arm-r-g", { svgOrigin: "117 82" });
+    gsap.set("#ts-d-body-g",  { svgOrigin: "80 128" });
+    gsap.set("#ts-d-head-g",  { svgOrigin: "80 30" });
+    gsap.set("#ts-t-arm-l-g", { svgOrigin: "43 82" });
+    gsap.set("#ts-t-arm-r-g", { svgOrigin: "117 82" });
+    gsap.set("#ts-t-body-g",  { svgOrigin: "80 128" });
+    gsap.set("#ts-t-head-g",  { svgOrigin: "80 30" });
+    gsap.set("#ts-t-leg-l-g", { svgOrigin: "60 203" });
+    gsap.set("#ts-t-leg-r-g", { svgOrigin: "100 203" });
+    gsap.set("#ts-d-leg-l-g", { svgOrigin: "60 203" });
+    gsap.set("#ts-d-leg-r-g", { svgOrigin: "100 203" });
 
     var tl = gsap.timeline({ paused: true });
 
