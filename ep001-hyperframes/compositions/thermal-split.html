@@ -59,7 +59,7 @@
     }
     .ts-label {
       position: absolute;
-      bottom: 220px;
+      bottom: 300px;
       font-family: 'Poppins', sans-serif;
       font-size: 36px;
       font-weight: 700;
@@ -79,14 +79,14 @@
     }
     #ts-figure-dark {
       position: absolute;
-      left: 115px;
-      top: 500px;
+      left: 45px;
+      top: 280px;
       z-index: 5;
     }
     #ts-figure-thermal {
       position: absolute;
-      right: 115px;
-      top: 500px;
+      right: 45px;
+      top: 280px;
       z-index: 5;
     }
     #ts-caption {
@@ -160,7 +160,7 @@
 
       <!-- Dark figure (normal eye view) — improved human shape -->
       <div id="ts-figure-dark" class="clip" data-start="0.8" data-duration="6.2" data-track-index="2">
-        <svg id="ts-dark-svg" width="180" height="360" viewBox="0 0 160 320">
+        <svg id="ts-dark-svg" width="440" height="880" viewBox="0 0 160 320">
           <g id="ts-d-head-g">
             <circle cx="80" cy="30" r="26" fill="#2a2a3a"/>
           </g>
@@ -185,7 +185,7 @@
 
       <!-- Thermal figure (thermal camera view) — improved human shape with thermal gradient -->
       <div id="ts-figure-thermal" class="clip" data-start="1.2" data-duration="5.8" data-track-index="3">
-        <svg id="ts-thermal-svg" width="180" height="360" viewBox="0 0 160 320">
+        <svg id="ts-thermal-svg" width="440" height="880" viewBox="0 0 160 320">
           <defs>
             <linearGradient id="ts-tg" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%"   stop-color="#ffffaa"/>
